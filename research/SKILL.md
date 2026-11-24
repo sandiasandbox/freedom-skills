@@ -1,7 +1,7 @@
 ---
 name: research
 description: "Research a topic with cited, verified evidence."
-version: 0.1.0
+version: 0.2.0
 author: Freedom Skills
 license: MIT
 platforms: [linux, macos, windows]
@@ -10,44 +10,81 @@ metadata:
     tags: [research, literature-review, synthesis, evidence, verification]
 ---
 
-# Research — Open-Ended Topic Research and Synthesis
+# Research — topic investigation with cited evidence
 
-Use this skill to investigate an open-ended topic, gather sources, cross-check evidence, synthesize findings, and deliver verifiable work without making anything up.
+Investigate an open domain, collect sources, cross-check evidence, and deliver a
+verifiable synthesis. A quote is not evidence; what the source proves is.
 
 ## When to Use
 
 - Build a literature review or background section.
-- Evaluate a technology or methodology against a claim.
-- Gather evidence for a decision or recommendation.
-- Reconstruct the state of the art on a topic.
+- Evaluate a technology or method against a claim.
+- Gather evidence for a decision.
 
-## The workflow
+## When Not to Use
 
-1. **Define the claim** — state the thesis or question in one sentence.
-2. **Propose 2+ routes** — direct sources, complementary sources, secondary sources.
-3. **Execute** — read the primary source first; verify publication date, author, venue.
-4. **Analyze** — extract evidence, not quotes. Note what each source proves and what it does not.
-5. **Well** — assess impact on the source (avoid draining public resources).
-6. **Recover** — detect invented URLs, citations of sources that don't exist, or "results" that are actually placeholders.
-7. **Close** — deliver synthesis + evidence + methodology.
+- A single factual lookup; use `osint`.
+- Real-time monitoring; use `monitoring`.
+- Legal or medical advice.
 
-## Research Ladder
+## Step 1 — Define the question
 
-| Stage | Name | Action |
-|---|---|---|
-| 0 | **Cache** | Indexes, snippets, previously read documents. |
-| 1 | **Direct source** | Contracts, papers, official pages, open APIs. |
-| 2 | **Complementary source** | Verifiable third parties. |
-| 3 | **Render/reader** | Web readers for poorly indexed PDFs/diagrams. |
-| 4 | **Alternative source** | Another domain, another country, a web archive. |
-| 5 | **Switch sources** | Do not keep trying the blocked source; take another route. |
-| 6 | **Report lack of evidence** | `error` with a specific cause. |
+One sentence with scope, period, and the decision it supports. Write what would
+falsify the answer.
 
-## Evaluation Criteria (Final Self-Check)
+## Step 2 — Source strategy
 
-- [ ] I stated the scope of the topic before searching.
-- [ ] I proposed 2+ routes before starting.
-- [ ] Every piece of evidence has a source, a date, and a verifiable link.
-- [ ] I distinguished confirmed facts from inferences and labeled the inferences.
-- [ ] I did not invent URLs, IDs, or citations; all are verifiable.
-- [ ] If the work expanded to thousands of documents, I identified it as a separate project.
+Use at least three tiers: primary (paper, official document, dataset), secondary
+(review, reputable press), and independent cross-check. Prefer primary sources
+for numbers and claims.
+
+## Step 3 — Extract evidence
+
+For each source record: claim, evidence, method, sample or scope, date, and
+limitation. Separate what the source shows from what it argues.
+
+## Step 4 — Cross-check
+
+Compare at least two independent sources for each key claim. If they disagree,
+report both and the likely cause (sample, period, definition).
+
+## Step 5 — Synthesize
+
+Organize by question, not by source. State confidence per finding: strong
+(multiple primary sources agree), moderate (one primary plus context), weak
+(single or secondary only).
+
+## Citation schema
+
+```json
+{
+  "claim": "...",
+  "source": "https://...",
+  "author": "...",
+  "published_at": "2026-01-01",
+  "evidence_type": "primary",
+  "scope": "sample, period, geography",
+  "limitation": "...",
+  "confidence": "strong"
+}
+```
+
+## Pitfalls
+
+- A citation that exists but does not support the claim.
+- A secondary source citing a primary one you never read.
+- Comparing numbers with different definitions or periods.
+- Extrapolating from a small or non-representative sample.
+- Treating a press release as independent evidence.
+
+## Worked example
+
+Question → three primary sources → extract one claim each with scope → two agree,
+one differs by period → synthesis states the range and the cause.
+
+## Done criteria
+
+- Every key claim has a citation with date and scope.
+- Disagreements are reported, not averaged away.
+- Confidence is stated per finding.
+- Missing evidence is listed as a gap.
