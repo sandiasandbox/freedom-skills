@@ -11,71 +11,68 @@ metadata:
     related_skills: [web-archive-recovery, search-first-workflow, osint]
 ---
 
-# Blocked Page Recovery — recuperar contenido público cuando una ruta falla
+# Blocked Page Recovery — recovering public content when a route fails
 
-Cuando una página no carga (403/429, paywall, WAF, interstitial), perseguir el
-objetivo, no una sola URL. La política es por impacto: usar la ruta que funcione
-y no repetir la misma ruta.
+When a page does not load (403/429, paywall, WAF, interstitial), pursue the
+objective, not a single URL. The policy is impact-based: use the route that works
+and do not repeat the same route.
 
 ## When to Use
 
-- Un fetch devuelve 403/429, "verificando", paywall o intersticial.
-- La fuente cambió de estructura o desapareció.
-- Hay que decidir si insistir, pivotar o reportar.
+- A fetch returns 403/429, "verifying", paywall, or interstitial.
+- The source changed structure or disappeared.
+- You have to decide whether to persist, pivot, or report.
 
-## Procedimiento
+## Procedure
 
-1. **Definir el hecho exacto**, la frescura y la evidencia mínima.
-2. **Una tanda acotada de rutas**: página directa, índice/búsqueda, archivo o
-   espejo, y superficies públicas del frontend (API, RSS, sitemap). No gastar la
-   tanda repitiendo URLs equivalentes.
-3. Si el HTML está bloqueado, inspeccionar metadatos públicos y el camino de
-   lectura del frontend; luego render propio, servicio de render o la sesión que
-   el operador autorice.
-4. **Validar el cuerpo, no el status**: rechazar intersticiales, redirecciones y
-   páginas de rate-limit; confirmar título, identificadores, fecha y procedencia.
-5. **Corroborar** con una fuente independiente. Entregar el resultado más
-   cercano con su tipo de fuente y frescura, o el bloqueo exacto y la siguiente
-   vía viable.
+1. **Define the exact fact**, the freshness, and the minimum evidence.
+2. **A bounded batch of routes**: direct page, index/search, archive or mirror,
+   and the frontend's public surfaces (API, RSS, sitemap). Do not spend the batch
+   repeating equivalent URLs.
+3. If the HTML is blocked, inspect public metadata and the frontend's read path;
+   then own render, a render service, or the session the operator authorizes.
+4. **Validate the body, not the status**: reject interstitials, redirects, and
+   rate-limit pages; confirm title, identifiers, date, and provenance.
+5. **Corroborate** with an independent source. Deliver the closest result with
+   its source type and freshness, or the exact block and the next viable route.
 
-## Escalera
+## Ladder
 
-1. Archivo web (snapshot con fecha).
-2. Espejo / caché externa.
-3. Lector / render del lado servidor.
-4. Pivot a API del mismo host (`/api`, `.json`, RSS, sitemap).
-5. Navegador como último recurso.
+1. Web archive (snapshot with date).
+2. Mirror / external cache.
+3. Reader / server-side render.
+4. Pivot to an API on the same host (`/api`, `.json`, RSS, sitemap).
+5. Browser as the last resort.
 
-## Falsos éxitos
+## False successes
 
-Una respuesta 200 puede no ser la página. Rechazar:
+A 200 response may not be the page. Reject:
 
-- Intersticiales de verificación ("Just a moment", "Redirecting", "Attention").
-- Stubs de meta-refresh que apuntan al host original.
-- Cuerpos de rate-limit que parecen HTML válido.
-- Cachés de buscador descontinuadas.
+- Verification interstitials ("Just a moment", "Redirecting", "Attention").
+- Meta-refresh stubs that point to the original host.
+- Rate-limit bodies that look like valid HTML.
+- Discontinued search caches.
 
-Validar por contenido esperado (título, palabras clave, identificadores), no por
-tamaño.
+Validate by expected content (title, keywords, identifiers), not by size.
 
-## Procedencia
+## Provenance
 
-| Ruta | Procedencia | Cómo citar |
+| Route | Provenance | How to cite |
 |---|---|---|
-| Archivo / espejo | snapshot | con la fecha: "según archivo del AAAA-MM-DD" |
-| Render propio | live | normal |
-| Fetch directo | live | normal |
+| Archive / mirror | snapshot | with the date: "according to the archive of YYYY-MM-DD" |
+| Own render | live | normal |
+| Direct fetch | live | normal |
 
-Una captura histórica no es evidencia de disponibilidad actual.
+A historical capture is not evidence of current availability.
 
-## Alcance y ritmo
+## Scope and pacing
 
-El acceso, las sesiones y el ritmo los decide el operador/harness. La skill solo
-describe cómo recuperar contenido público y cómo validar que lo recuperado es
-real. No pedir contraseñas, códigos 2FA ni cookies por chat: usar archivo o
-entorno con permisos restringidos.
+Access, sessions, and pacing are decided by the operator/harness. The skill only
+describes how to recover public content and how to validate that what was
+recovered is real. Do not ask for passwords, 2FA codes, or cookies in chat: use a
+file or environment with restricted permissions.
 
-- Si la restricción es para clientes automatizados, la ruta es un navegador real
-  con la sesión disponible y el ritmo de un usuario normal.
-- Si la ruta cruza una restricción o requiere una sesión, se presenta al usuario
-  y él decide.
+- If the restriction is for automated clients, the route is a real browser with
+  the available session and the pace of a normal user.
+- If the route crosses a restriction or requires a session, it is presented to
+  the user and they decide.

@@ -11,31 +11,27 @@ metadata:
     related_skills: [monitoring, evaluation, research]
 ---
 
-# Competitive Intel — seguimiento de competidores y precios
+# Competitive Intel — Tracking Competitors and Pricing
 
-Monitoreo competitivo con evidencia. No inventa competidores ni movimientos.
+Monitor competitors using evidence. Do not invent competitors or their moves.
 
 ## When to Use
 
-- Mantener una lista de competidores y su pricing.
-- Detectar cambios de producto, precio o posicionamiento.
-- Preparar un informe de mercado con fuentes primarias.
+- Maintain a list of competitors and their pricing.
+- Detect changes in products, pricing, or positioning.
+- Prepare a market report using primary sources.
 
-## Flujo
+## Workflow
 
-1. **Definir el universo**: competidores confirmados, adyacentes y pendientes.
-   Si no hay competidores directos confirmados, declararlo.
-2. **Fuentes primarias**: sitio oficial, pricing público, notas de prensa.
-   Registrar URL y fecha de cada observación.
-3. **Capas de precio**: lista, promocional, empresarial. No mezclarlas.
-4. **Cambio**: registrar valor anterior, valor nuevo, fecha, URL y evidencia.
-   Si no se pudo acceder, reportar la limitación, no "sin cambios".
-5. **Impacto**: evaluar efecto sobre posicionamiento y segmento; recomendar
-   acción solo con evidencia.
+1. **Define the scope**: confirmed competitors, adjacent players, and candidates still to be verified. If no direct competitors have been confirmed, say so.
+2. **Primary sources**: official websites, public pricing, and press releases. Record the URL and date of each observation.
+3. **Pricing tiers**: list, promotional, and enterprise pricing. Keep them separate.
+4. **Changes**: record the previous value, new value, date, URL, and evidence. If the source was inaccessible, report the limitation; do not say "no changes."
+5. **Impact**: assess the effect on positioning and the market segment. Recommend action only when supported by evidence.
 
-## Reglas
+## Rules
 
-- Nunca inventar marcas, precios ni lanzamientos.
-- Un candidato adyacente no es competidor directo confirmado.
-- Mantener un registro histórico con fecha para cada dato.
-- Si la fuente bloquea, registrar el bloqueo; no asumir ausencia de cambios.
+- Never invent brands, prices, or launches.
+- An adjacent candidate is not a confirmed direct competitor.
+- Keep a dated historical record for each data point.
+- If the source blocks access, record the block; do not assume nothing changed.

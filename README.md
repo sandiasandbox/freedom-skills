@@ -4,261 +4,256 @@
 ![Format: Markdown](https://img.shields.io/badge/format-Markdown-000)
 ![PRs: welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
 
-**Un conjunto de skills en Markdown para alcanzar objetivos abiertos:** OSINT,
-investigación, acceso web, desarrollo, recon, monitoreo y evaluación. Cada skill
-enseña a un agente a trabajar como un operador competente: agotar las rutas,
-cambiar de estrategia ante el fallo y entregar evidencia verificable en lugar de
-una suposición plausible.
+**A set of Markdown skills to reach open-ended objectives:** OSINT, research,
+web access, development, recon, monitoring, and evaluation. Each skill teaches an
+agent to work like a competent operator: exhaust the routes, change strategy on
+failure, and deliver verifiable evidence instead of a plausible guess.
 
-> *English:* A Markdown skill set for open-ended objectives. Each skill encodes a
-> resourceful operator: exhaust routes, switch strategy on failure, and deliver
-> verifiable evidence instead of a plausible guess.
-
-Contrato de operación compartido: [`AGENTS.md`](AGENTS.md).
-Política (delegada al adoptante): [`docs/POLICY.md`](docs/POLICY.md).
-Casos de evaluación: [`docs/EVALUACION.md`](docs/EVALUACION.md).
+Shared operating contract: [`AGENTS.md`](AGENTS.md).
+Policy (delegated to the adopter): [`docs/POLICY.md`](docs/POLICY.md).
+Evaluation cases: [`docs/EVALUATION.md`](docs/EVALUATION.md).
 
 ---
 
-## ¿Qué es esto?
+## What is this?
 
-No es un framework, ni una librería, ni un scraper. Es **método escrito**: un
-conjunto de documentos que le dicen a un agente *cómo* perseguir un objetivo
-cuando no hay una sola vía obvia.
+It is not a framework, a library, or a scraper. It is **written method**: a set
+of documents that tell an agent *how* to pursue an objective when there is no
+single obvious route.
 
-Cada skill es un archivo `SKILL.md` con:
+Each skill is a `SKILL.md` file with:
 
-- cuándo usarla;
-- el procedimiento, paso a paso;
-- cómo validar y registrar evidencia;
-- qué evitar para no producir un resultado falso.
+- when to use it;
+- the procedure, step by step;
+- how to validate and record evidence;
+- what to avoid so as not to produce a false result.
 
-Funciona con cualquier agente que lea Markdown: Hermes, Claude, Codex, un script
-propio o una persona con una checklist.
+It works with any agent that reads Markdown: Hermes, Claude, Codex, a custom
+script, or a person with a checklist.
 
-## ¿Por qué existe?
+## Why does it exist?
 
-La mayoría de los agentes se detienen en la primera barrera: un 403, una página
-dinámica, una fuente caída, un resultado ambiguo. Responden "no pude" o, peor,
-inventan un dato plausible.
+Most agents stop at the first barrier: a 403, a dynamic page, a fallen source, an
+ambiguous result. They answer "I couldn't" or, worse, invent a plausible datum.
 
-Estas skills atacan ese problema con tres ideas:
+These skills attack that problem with three ideas:
 
-1. **El obstáculo no es un veredicto.** Se cambia de ruta, no de objetivo.
-2. **La evidencia manda.** Cada hecho lleva fuente, fecha y cobertura.
-3. **La decisión es del usuario.** La skill propone rutas; el usuario decide
-   cuáles se ejecutan cuando cruzan una restricción.
+1. **The obstacle is not a verdict.** Change the route, not the objective.
+2. **Evidence rules.** Every fact carries source, date, and coverage.
+3. **The decision is the user's.** The skill proposes routes; the user decides
+   which ones run when they cross a restriction.
 
-## Cómo funciona
+## How it works
 
 ```
-Objetivo
+Objective
    ↓
-Clasificar el obstáculo / definir evidencia
+Classify the obstacle / define evidence
    ↓
-Generar 2+ rutas y elegir la más barata
+Generate 2+ routes and choose the cheapest
    ↓
-Ejecutar en tandas → validar el cuerpo, no el status
+Execute in batches → validate the body, not the status
    ↓
-Registrar procedencia y cobertura
+Record provenance and coverage
    ↓
-¿Cruce de restricción? → presentar al usuario y esperar decisión
+Route crosses a restriction? → present it to the user and wait for a decision
    ↓
-Cerrar con evidencia, incertidumbres y pendientes
+Close with evidence, uncertainties, and open items
 ```
 
-La **escalera de rutas** es contextual, no un rito:
+The **route ladder** is contextual, not a ritual:
 
-1. cache / snapshot local;
-2. fuente directa (API pública, HTML sin JS);
-3. endpoint interno del frontend;
-4. render / reader headless;
-5. archivo / espejo / caché externa;
-6. herramienta complementaria;
-7. reporte con evidencia.
+1. local cache / snapshot;
+2. direct source (public API, HTML without JS);
+3. internal frontend endpoint;
+4. headless render / reader;
+5. archive / mirror / external cache;
+6. complementary tool;
+7. report with evidence.
 
-## Catálogo de skills
+## Skill catalog
 
-### Núcleo: cómo pensar el trabajo
+### Core: how to think about the work
 
-| Skill | Qué resuelve |
+| Skill | What it solves |
 |---|---|
-| [`core`](core/SKILL.md) | Convierte un objetivo en una trayectoria verificable. |
-| [`objectives`](objectives/SKILL.md) | Descompone metas abiertas en rutas, plan y evidencia. |
-| [`route-reasoning`](route-reasoning/SKILL.md) | Genera y prueba rutas alternativas ante un obstáculo. |
-| [`evaluation`](evaluation/SKILL.md) | Juzga una herramienta contra el trabajo real, con evidencia. |
+| [`core`](core/SKILL.md) | Turns an objective into a verifiable trajectory. |
+| [`objectives`](objectives/SKILL.md) | Breaks open goals into routes, plan, and evidence. |
+| [`route-reasoning`](route-reasoning/SKILL.md) | Generates and tests alternative routes around an obstacle. |
+| [`evaluation`](evaluation/SKILL.md) | Judges a tool against the real work, with evidence. |
 
-### Investigación y OSINT
+### Research and OSINT
 
-| Skill | Qué resuelve |
+| Skill | What it solves |
 |---|---|
-| [`osint`](osint/SKILL.md) | Reúne hechos verificados sobre una entidad desde fuentes públicas. |
-| [`research`](research/SKILL.md) | Investiga un tema con evidencia citada y verificable. |
-| [`public-records`](public-records/SKILL.md) | Investiga personas o empresas con registros públicos. |
-| [`social-archive-research`](social-archive-research/SKILL.md) | Recupera publicaciones históricas desde archivos web. |
-| [`web-archive-recovery`](web-archive-recovery/SKILL.md) | Reconstruye el corpus de un sitio desde archivos. |
-| [`blocked-page-recovery`](blocked-page-recovery/SKILL.md) | Recupera contenido público por rutas alternativas. |
-| [`official-image-sourcing`](official-image-sourcing/SKILL.md) | Obtiene imágenes oficiales con procedencia. |
+| [`osint`](osint/SKILL.md) | Gathers verified facts about an entity from public sources. |
+| [`research`](research/SKILL.md) | Investigates a topic with cited, verifiable evidence. |
+| [`public-records`](public-records/SKILL.md) | Investigates people or companies through public records. |
+| [`social-archive-research`](social-archive-research/SKILL.md) | Recovers historical posts from web archives. |
+| [`web-archive-recovery`](web-archive-recovery/SKILL.md) | Rebuilds a site's corpus from archives. |
+| [`blocked-page-recovery`](blocked-page-recovery/SKILL.md) | Recovers public content through alternate routes. |
+| [`official-image-sourcing`](official-image-sourcing/SKILL.md) | Obtains official images with provenance. |
 
-### Acceso web
+### Web access
 
-| Skill | Qué resuelve |
+| Skill | What it solves |
 |---|---|
-| [`browser-use`](browser-use/SKILL.md) | Navegador controlado por un LLM para tareas de varios pasos. |
-| [`scrapling-web-scraping`](scrapling-web-scraping/SKILL.md) | Scraping adaptativo con manejo de challenge. |
-| [`service-recon`](service-recon/SKILL.md) | Inventario con evidencia de un servicio público. |
+| [`browser-use`](browser-use/SKILL.md) | Browser controlled by an LLM for multi-step tasks. |
+| [`scrapling-web-scraping`](scrapling-web-scraping/SKILL.md) | Adaptive scraping with challenge handling. |
+| [`service-recon`](service-recon/SKILL.md) | Evidence-backed inventory of a public service. |
 
-### Datos y decisiones
+### Data and decisions
 
-| Skill | Qué resuelve |
+| Skill | What it solves |
 |---|---|
-| [`maps`](maps/SKILL.md) | Geocodifica, calcula rutas y zonas horarias con servicios abiertos. |
-| [`marketplace-scan`](marketplace-scan/SKILL.md) | Rankea avisos de clasificados y marketplaces. |
-| [`competitive-intel`](competitive-intel/SKILL.md) | Sigue competidores y precios con evidencia. |
-| [`monitoring`](monitoring/SKILL.md) | Rastrea fuentes y reporta cambios con procedencia. |
-| [`blogwatcher`](blogwatcher/SKILL.md) | Monitorea blogs y RSS vía `blogwatcher-cli`. |
-| [`fmhy-tool-directory`](fmhy-tool-directory/SKILL.md) | Encuentra herramientas gratuitas y alternativas. |
+| [`maps`](maps/SKILL.md) | Geocodes, calculates routes, and resolves time zones with open services. |
+| [`marketplace-scan`](marketplace-scan/SKILL.md) | Ranks listings from classifieds and marketplaces. |
+| [`competitive-intel`](competitive-intel/SKILL.md) | Tracks competitors and pricing with evidence. |
+| [`monitoring`](monitoring/SKILL.md) | Watches sources and reports changes with provenance. |
+| [`blogwatcher`](blogwatcher/SKILL.md) | Monitors blogs and RSS via `blogwatcher-cli`. |
+| [`fmhy-tool-directory`](fmhy-tool-directory/SKILL.md) | Finds free tools and alternatives. |
 
-### Desarrollo y operaciones
+### Development and operations
 
-| Skill | Qué resuelve |
+| Skill | What it solves |
 |---|---|
-| [`dev`](dev/SKILL.md) | Diagnostica, reconstruye y verifica software. |
-| [`search-first-workflow`](search-first-workflow/SKILL.md) | Busca herramientas existentes antes de escribir código. |
-| [`credential-verification`](credential-verification/SKILL.md) | Verifica credenciales con una sonda real, no con reportes. |
+| [`dev`](dev/SKILL.md) | Diagnoses, rebuilds, and verifies software. |
+| [`search-first-workflow`](search-first-workflow/SKILL.md) | Searches for existing tools before writing code. |
+| [`credential-verification`](credential-verification/SKILL.md) | Verifies credentials with a real probe, not with reports. |
 
-## Modos de uso
+## Usage modes
 
-### 1. Con Hermes Agent
+### 1. With Hermes Agent
 
-Copia las skills dentro del directorio de skills de Hermes:
+Copy the skills into the Hermes skills directory:
 
 ```bash
-git clone https://github.com/<tu-usuario>/freedom-skills.git
+git clone https://github.com/<your-user>/freedom-skills.git
 mkdir -p ~/.hermes/skills/freedom
 cp -r freedom-skills/* ~/.hermes/skills/freedom/
 ```
 
-Luego carga la skill que corresponda:
+Then load the appropriate skill:
 
 ```
 skill_view(name="osint")
 skill_view(name="blocked-page-recovery")
 ```
 
-En una sesión nueva, el agente verá las skills y `AGENTS.md` como contrato.
+In a new session, the agent will see the skills and `AGENTS.md` as the contract.
 
-### 2. Con cualquier otro agente o harness
+### 2. With any other agent or harness
 
-1. Pasa `AGENTS.md` como contexto de operación.
-2. Adjunta el `SKILL.md` del dominio que necesitas.
-3. Pide el objetivo con criterio de cierre: qué debe existir al final.
+1. Pass `AGENTS.md` as operating context.
+2. Attach the `SKILL.md` for the domain you need.
+3. Ask for the objective with a closing criterion: what must exist at the end.
 
-Ejemplo de instrucción:
+Example instruction:
 
-> "Usa `blocked-page-recovery` y `route-reasoning` para obtener este dato. Valida
-> el cuerpo, registra la fuente y no inventes nada. Si necesitas una sesión o
-> cruzar una restricción, párate y pregúntame."
+> "Use `blocked-page-recovery` and `route-reasoning` to obtain this datum.
+> Validate the body, record the source, and do not invent anything. If you need a
+> session or to cross a restriction, stop and ask me."
 
-### 3. Como persona, sin agente
+### 3. As a person, without an agent
 
-- Lee `AGENTS.md` una vez.
-- Usa el `SKILL.md` del dominio como checklist.
-- Exige a tu herramienta (o a ti mismo) la evidencia y la cobertura.
+- Read `AGENTS.md` once.
+- Use the domain's `SKILL.md` as a checklist.
+- Demand evidence and coverage from your tool (or from yourself).
 
-## Ejemplos de uso
+## Usage examples
 
-| Necesidad | Skills sugeridas |
+| Need | Suggested skills |
 |---|---|
-| "Investiga esta empresa y verifica si existe" | `osint` + `public-records` + `web-archive-recovery` |
-| "Esta página me devuelve 403" | `blocked-page-recovery` + `route-reasoning` |
-| "Compara estos 20 avisos y dime cuál conviene" | `marketplace-scan` |
-| "¿Adoptamos este repositorio?" | `evaluation` + `search-first-workflow` |
-| "Este servicio falla y no sé por qué" | `dev` |
-| "Vigila estas fuentes y avísame de cambios" | `monitoring` + `blogwatcher` |
-| "Recupera el contenido de un blog caído" | `web-archive-recovery` + `social-archive-research` |
+| "Research this company and verify that it exists" | `osint` + `public-records` + `web-archive-recovery` |
+| "This page returns 403 to me" | `blocked-page-recovery` + `route-reasoning` |
+| "Compare these 20 listings and tell me which is best" | `marketplace-scan` |
+| "Should we adopt this repository?" | `evaluation` + `search-first-workflow` |
+| "This service fails and I don't know why" | `dev` |
+| "Watch these sources and notify me of changes" | `monitoring` + `blogwatcher` |
+| "Recover the content of a fallen blog" | `web-archive-recovery` + `social-archive-research` |
 
-## Estructura de una skill
+## Skill structure
 
 ```markdown
 ---
-name: mi-skill
-description: "Una frase de qué hace, en menos de 60 caracteres."
+name: my-skill
+description: "One sentence about what it does, under 60 characters."
 version: 1.0.0
 author: Freedom Skills
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [tema, tema]
-    related_skills: [otra-skill]
+    tags: [topic, topic]
+    related_skills: [other-skill]
 ---
 
-# Título
+# Title
 
-Qué hace y qué no hace, en dos o tres frases.
+What it does and what it does not do, in two or three sentences.
 
 ## When to Use
-- Disparadores concretos.
+- Concrete triggers.
 
-## Procedimiento
-1. Paso con criterio de cierre verificable.
+## Procedure
+1. Step with a verifiable closing criterion.
 
-## Evidencia
-- Fuente, fecha, cobertura, incertidumbres.
+## Evidence
+- Source, date, coverage, uncertainties.
 
 ## Pitfalls
-- Errores típicos y cómo evitarlos.
+- Typical errors and how to avoid them.
 ```
 
-`references/` es opcional: material de apoyo, recetas o plantillas de un dominio.
+`references/` is optional: supporting material, recipes, or templates for a
+domain.
 
-## Principios de diseño
+## Design principles
 
-- **Método antes que política.** La skill describe cómo trabajar; los límites de
-  uso los decide quien la adopta.
-- **Objetivo primero.** La herramienta no manda; si no acerca al objetivo, se
-  cambia.
-- **Rutas contextuales.** Se elige por costo, frescura y veracidad, no por un
-  orden rígido.
-- **Evidencia y cobertura.** Nada de "completo" sobre una muestra.
-- **Anti-ficción.** `null` no es `false`; inaccesible no es "sin hallazgos".
-- **Decisión del usuario.** Las rutas que cruzan una restricción se presentan
-  antes de ejecutarse.
-- **Markdown portable.** Sin dependencias de runtime; funciona en cualquier
-  agente que lea texto.
+- **Method before policy.** The skill describes how to work; the usage limits are
+  decided by whoever adopts it.
+- **Objective first.** The tool does not rule; if it does not move toward the
+  objective, it is changed.
+- **Contextual routes.** Choose by cost, freshness, and accuracy, not by a rigid
+  order.
+- **Evidence and coverage.** No "complete" over a sample.
+- **Anti-fabrication.** `null` is not `false`; inaccessible is not "no findings".
+- **User decision.** Routes that cross a restriction are presented before they
+  run.
+- **Portable Markdown.** No runtime dependencies; works in any agent that reads
+  text.
 
-## No objetivos
+## Non-goals
 
-- No es un framework ni una librería ejecutable.
-- No incluye credenciales, sesiones ni datos de terceros.
-- No garantiza resultados ni sustituye criterio experto.
-- No fija límites de uso: eso queda en `docs/POLICY.md` y en el harness.
+- It is not a framework or an executable library.
+- It does not include credentials, sessions, or third-party data.
+- It does not guarantee results or replace expert judgment.
+- It does not set usage limits: that belongs to `docs/POLICY.md` and the
+  harness.
 
-## Contribuir
+## Contributing
 
-1. Haz fork y crea una rama.
-2. Añade `mi-skill/SKILL.md` siguiendo la estructura de arriba.
-3. Respeta el frontmatter: `description` ≤ 60 caracteres, con punto final;
-   `related_skills` solo a skills existentes.
-4. Añade un caso representativo en `docs/EVALUACION.md`.
-5. Abre un PR con: qué objetivo cubre, un ejemplo de uso y qué evidencia lo
-   valida.
+1. Fork and create a branch.
+2. Add `my-skill/SKILL.md` following the structure above.
+3. Respect the frontmatter: `description` ≤ 60 characters, ending with a period;
+   `related_skills` only to skills that exist.
+4. Add a representative case to `docs/EVALUATION.md`.
+5. Open a PR with: what objective it covers, an example of use, and what evidence
+   validates it.
 
-Reglas de contenido:
+Content rules:
 
-- Sin referencias a proyectos privados, rutas de máquina o datos personales.
-- Sin instrucciones destructivas ni recolección indiscriminada.
-- Cada paso debe tener un criterio de cierre comprobable.
-- Si una skill cambia de alcance, actualiza `AGENTS.md` o `docs/POLICY.md`.
+- No references to private projects, machine paths, or personal data.
+- No destructive instructions or indiscriminate collection.
+- Each step must have a checkable closing criterion.
+- If a skill changes scope, update `AGENTS.md` or `docs/POLICY.md`.
 
-## Estado del proyecto
+## Project status
 
-Etapa temprana y en evolución. La estructura y el formato están validados; los
-casos de `docs/EVALUACION.md` son el siguiente paso para demostrar
-comportamiento de extremo a extremo. Se aceptan mejoras, correcciones y skills
-nuevas.
+Early stage and evolving. The structure and format are validated; the cases in
+`docs/EVALUATION.md` are the next step to demonstrate end-to-end behavior.
+Improvements, corrections, and new skills are welcome.
 
-## Licencia
+## License
 
-MIT. Ver [`LICENSE`](LICENSE).
+MIT. See [`LICENSE`](LICENSE).

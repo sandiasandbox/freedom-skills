@@ -11,49 +11,44 @@ metadata:
     related_skills: [dev, evaluation]
 ---
 
-# Credential Verification — claves que funcionan, no que dicen ser
+# Credential Verification — keys that work, not just keys reported to work
 
-## Principio
+## Principle
 
-El estado de rotación, los contadores y los dashboards pueden estar
-desactualizados. La única señal fiable es una **petición real** contra el
-endpoint del proveedor con la clave exacta.
+Rotation status, counters, and dashboards can be out of date. The only reliable signal is a **real request** to the provider's endpoint using the exact key.
 
 ## When to Use
 
-- El preflight falla con 401/403 aunque un reporte diga que hay crédito.
-- Se cambió el manejo de `.env` y hay que actualizar sin perder claves.
-- Antes de una ejecución larga: confirmar que las claves funcionan.
+- The preflight fails with 401/403 even though a report shows available credit.
+- `.env` handling has changed, and you need to update without losing keys.
+- Before a long run, confirm that the keys work.
 
-## Sonda
+## Probe
 
-- Petición mínima al endpoint del proveedor con la clave.
-- `200` + cabeceras de cuota = saludable.
-- `401` = clave inválida o revocada.
-- `402` = clave válida, sin saldo. El arreglo es distinto.
+- Make a minimal request to the provider's endpoint using the key.
+- `200` + quota headers = healthy.
+- `401` = invalid or revoked key.
+- `402` = valid key, no balance. The fix is different.
 
-Para gateways LLM, usar el endpoint válido más barato del proveedor, no la
-memoria muscular. Distinguir clave inválida de saldo insuficiente.
+For LLM gateways, use the provider's cheapest valid endpoint, not the one you reach for out of habit. Distinguish an invalid key from insufficient funds.
 
-## Inventario sin filtrar secretos
+## Inventory without leaking secrets
 
-Nunca imprimir valores. Extraer solo nombres y estado:
+Never print values. Extract only names and status:
 
-- `.env` locales.
-- Variables `<VAR>_FILE` (indirección a archivo).
-- Claves embebidas en documentación: señalarlas como riesgo de rotación.
+- Local `.env` files.
+- `<VAR>_FILE` variables (indirect references to files).
+- Keys embedded in documentation: flag them as a rotation risk.
 
-## Presencia ≠ integración
+## Presence ≠ integration
 
-- **Credenciales**: qué claves existen y dónde.
-- **Integración**: qué puede llamar el agente ahora.
+- **Credentials**: which keys exist and where.
+- **Integration**: what the agent can call right now.
 
-No decir "está integrado" porque exista una clave. Decir "está disponible pero
-no integrado" o viceversa.
+Don't say “it's integrated” just because a key exists. Say “it's available but not integrated,” or vice versa.
 
-## Reglas
+## Rules
 
-- Probar todas las claves antes de diagnosticar el pipeline.
-- No imprimir valores de claves.
-- Si un `.env` está versionado, respaldar antes de un pull y restaurar las
-  claves activas después; no revertir la rotación en runtime.
+- Test all keys before diagnosing the pipeline.
+- Do not print key values.
+- If an `.env` file is tracked, back it up before a pull and restore the active keys afterward; do not roll back credential rotation at runtime.

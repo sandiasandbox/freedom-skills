@@ -11,49 +11,37 @@ metadata:
     related_skills: [blocked-page-recovery, scrapling-web-scraping]
 ---
 
-# Service Recon — inventario de servicios
+# Service Recon — service inventory
 
-Recon de un servicio público, endpoint o host, dentro del alcance que defina
-el operador. El objetivo no es "atacar" sino producir un inventario verificable.
+Perform reconnaissance on a public service, endpoint, or host within the scope set by the operator. The goal isn't to “attack” but to produce a verifiable inventory.
 
 ## When to Use
 
-- Inventariar un servicio, endpoint o host.
-- Auditar qué expone un servicio (playlists, APIs, metadatos, superficies).
-- Producir un inventario con evidencia para una evaluación acotada.
-- Identificar puntos de entrada públicos antes de decidir qué probar.
+- Inventory a service, endpoint, or host.
+- Audit what a service exposes (playlists, APIs, metadata, surfaces).
+- Produce an evidence-backed inventory for a scoped assessment.
+- Identify public entry points before deciding what to test.
 
-## Reglas de método
+## Method rules
 
-- Confirmar el alcance antes de probar: hosts, presupuesto y sesiones.
-- Empezar por la URL dada y metadatos públicos; no ampliar a infraestructura de
-  terceros salvo que el alcance lo incluya.
-- Sondas acotadas y de bajo impacto: tandas pequeñas, timeouts, backoff.
-- Validar cuerpos, no solo status codes. Registrar headers, content-type,
-  marcadores, bytes y timestamps.
-- Separar hechos confirmados, inferencias e hipótesis no probadas.
-- Entregar artefactos: inventario normalizado, reporte derivado, script
-  reproducible y un resumen.
+- Confirm the scope before testing: hosts, budget, and sessions.
+- Start with the supplied URL and public metadata; do not expand to third-party infrastructure unless it is in scope.
+- Keep probes bounded and low-impact: small batches, timeouts, backoff.
+- Validate response bodies, not just status codes. Record headers, content type, markers, bytes, and timestamps.
+- Separate confirmed facts, inferences, and untested hypotheses.
+- Deliver the artifacts: a normalized inventory, a report derived from it, a reproducible script, and a summary.
 
 ## Workflow
 
-1. **Alcance y fingerprint**: normalizar la URL base; una petición al root y al
-   recurso indicado. Capturar status, headers, título/marcadores, redirects,
-   CORS, tamaño.
-2. **Superficies de índice públicas**: fetch del índice indicado; parsear
-   entradas a nombre, URL, grupo, protocolo, identificador. Preservar el crudo.
-3. **Validación acotada**: ventana de bytes y timeout fijo por endpoint;
-   distinguir alcanzabilidad, disponibilidad de datos y decodificación.
-4. **Enumeración (si está en alcance)**: derivar el rango del índice público y
-   probar un rango acotado; comparar con los IDs listados en código; reportar
-   rango probado y conteo.
-5. **Metadatos y superficies relacionadas**: muestras representativas; solo
-   superficies públicas de bajo riesgo.
-6. **Reporte**: JSON con observaciones y Markdown con identidad, superficies,
-   inventario, salud, metadatos, límites de alcance y confianza.
+1. **Scope and fingerprinting**: normalize the base URL; make one request to the root and one to the specified resource. Capture status, headers, title/markers, redirects, CORS, and size.
+2. **Public index surfaces**: fetch the specified index; parse each entry into name, URL, group, protocol, and identifier. Preserve the raw data.
+3. **Bounded validation**: use a byte window and a fixed timeout per endpoint; distinguish reachability, data availability, and decoding.
+4. **Enumeration (if in scope)**: derive the range from the public index and test a bounded range; compare it with the IDs listed in the code; report the range tested and the count.
+5. **Metadata and related surfaces**: take representative samples; use only low-risk public surfaces.
+6. **Report**: JSON with observations and Markdown covering identity, surfaces, inventory, health, metadata, scope limits, and confidence.
 
-## Evidencia
+## Evidence
 
-- Cada dato con `source`, `observed_at`, `evidence_id`.
-- Clasificar "confirmado" / "hipótesis" / "no verificado".
-- No inferir propiedad de un servicio por co-locación de IP.
+- Include `source`, `observed_at`, and `evidence_id` for each data point.
+- Classify each as “confirmed,” “hypothesis,” or “unverified.”
+- Do not infer ownership of a service from IP co-location.

@@ -10,10 +10,9 @@ metadata:
     tags: [monitoring, tracking, changes, alerts, RSS, feed, sweeps]
 ---
 
-# Monitoring — rastreo de cambios y alertas
+# Monitoring — Tracking Changes and Sending Alerts
 
-Sigue una fuente, API o servicio para detectar cambios. Entrega
-notificaciones / resúmenes, no monitoreo por sí solo.
+Track a source, API, or service to detect changes. Deliver notifications or summaries; monitoring is not an end in itself.
 
 ## When to Use
 
@@ -31,26 +30,26 @@ notificaciones / resúmenes, no monitoreo por sí solo.
 5. **Report** — format the change; mark source and freshness.
 6. **Retain** — save evidence with source + date for audit trail.
 
-## Escalera de fuentes
+## Source Ladder
 
-| Etapa | Nombre | Acción |
+| Stage | Name | Action |
 |---|---|---|
-| 0 | Cache | Índice local, snapshot previo, README. |
-| 1 | RSS/Atom/Atom | Feeds nativos, paginados. |
-| 2 | HTTP directo + selector | Páginas HTML; fallback a scraping de listado. |
-| 3 | Archive/Domain | Wayback, CommonCrawl, snapshot del dominio. |
-| 4 | Rendered page | Browser headless si JS cargo de datos. |
-| 5 | Cambio de vía | Si la fuente bloquea, no insistir. |
+| 0 | Cache | Local index, previous snapshot, README. |
+| 1 | RSS/Atom/Atom | Native, paginated feeds. |
+| 2 | Direct HTTP + selector | HTML pages; fall back to scraping the listing page. |
+| 3 | Archive/Domain | Wayback, CommonCrawl, domain snapshot. |
+| 4 | Rendered page | Use a headless browser if JS loads the data. |
+| 5 | Switch routes | If the source blocks access, do not keep trying it. |
 
-## Retención de evidencia
+## Evidence Retention
 
-- Cada hallazgo: `evidence_id`, `source`, `observed_at`, `change_type`.
-- Distingue: `nuevo`, `modificado`, `eliminado`, `formato_cambio`.
+- For each finding: `evidence_id`, `source`, `observed_at`, `change_type`.
+- Distinguish between `nuevo`, `modificado`, `eliminado`, and `formato_cambio`.
 
-## Métrica de evaluación (auto-check al cerrar)
+## Evaluation Criteria (Final Self-Check)
 
-- [ ] Definido qué cambia y el umbral (si aplica).
-- [ ] Fuentes elegidas por tipo (RSS/API/HTML/Archive).
-- [ ] Cada evento registrado con source + fecha.
-- [ ] No se tomó una captura como evidencia de "actualizado" sin fecha.
-- [ ] Fallos de fuente (403/429) reportados como límite, no como "sin cambios".
+- [ ] Defined what changes and the threshold, if applicable.
+- [ ] Chose sources by type (RSS/API/HTML/Archive).
+- [ ] Recorded each event with its source and date.
+- [ ] Did not treat an undated screenshot as evidence that something was updated.
+- [ ] Reported source failures (403/429) as limitations, not as "no changes."

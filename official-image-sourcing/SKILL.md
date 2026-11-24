@@ -11,31 +11,27 @@ metadata:
     related_skills: [research, osint]
 ---
 
-# Official Image Sourcing — imágenes oficiales con procedencia
+# Official Image Sourcing — Official Images with Provenance
 
-Obtener la imagen que la propia entidad publicó, con procedencia verificable,
-en lugar de stock o agencias no licenciadas.
+Obtain the image the organization itself published, with verifiable provenance, instead of using stock images or images from agencies you are not licensed to use.
 
 ## When to Use
 
-- Una nota o informe necesita la imagen oficial de un anuncio o comunicado.
-- Hay que acreditar autoría y fecha de una imagen.
-- La página oficial está detrás de un muro técnico pero el dato es público.
+- An article or report needs the official image for an announcement or press release.
+- An image's authorship and date need to be verified.
+- A technical barrier prevents access to the official page, but the information is public.
 
-## Flujo
+## Workflow
 
-1. **Localizar la publicación oficial** (post, comunicado, API pública).
-2. **Extraer metadatos**: URL original, publicación de origen, fecha, resolución.
-3. **Descargar la original** (no la miniatura) y calcular hash para deduplicar.
-4. **Verificar los píxeles**: confirmar que el sujeto corresponde al contenido;
-   procedencia y nombre de archivo no prueban relevancia visual.
-5. **Registrar**: `url_origen`, `post_origen`, `fecha`, `fuente`, `crédito`,
-   `resolución`, `sha1`.
+1. **Locate the official publication** (post, press release, public API).
+2. **Extract metadata**: original URL, source publication, date, resolution.
+3. **Download the original** (not the thumbnail) and calculate a hash for deduplication.
+4. **Inspect the image itself**: confirm that the subject matches the content. Provenance and the filename do not prove visual relevance.
+5. **Record**: `url_origen`, `post_origen`, `fecha`, `fuente`, `crédito`, `resolución`, `sha1`.
 
-## Reglas
+## Rules
 
-- Preferir la imagen oficial; evitar agencias no licenciadas y stock.
-- Si solo hay una imagen de baja calidad, no relacionada o no verificada, dejar
-  el espacio sin imagen antes que sustituirla por una genérica.
-- No presentar una imagen recuperada de archivo como si fuera actual.
-- Mantener los créditos y el enlace a la fuente.
+- Prefer the official image; avoid stock images and images from agencies you are not licensed to use.
+- If the only available image is low-quality, unrelated, or unverified, leave the space blank rather than substituting a generic image.
+- Do not present an image retrieved from an archive as current.
+- Preserve the credits and the link to the source.

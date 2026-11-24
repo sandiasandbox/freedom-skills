@@ -11,45 +11,41 @@ metadata:
     related_skills: [osint, research, credential-verification]
 ---
 
-# Public Records — investigación de personas y empresas
+# Public Records — Researching People and Companies
 
-Metodología para vincular identidad ↔ domicilio ↔ empresa ↔ activos usando
-registros públicos, sin depender de un proveedor concreto.
+A method for linking identity ↔ address ↔ company ↔ assets through public records, without relying on a specific provider.
 
 ## When to Use
 
-- Verificar identidad o domicilio declarado.
-- Enriquecer un perfil con datos públicos (empresa, rubro, dirección).
-- Contrastar fuentes que discrepan.
+- Verify a stated identity or address.
+- Enrich a profile with public data (company, line of business, address).
+- Cross-check sources that disagree.
 
-## Principio
+## Principle
 
-Fast-first y multi-fuente: primero cache y endpoints públicos rápidos; el
-navegador headless es el último recurso, no el primero.
+Start with fast routes and use multiple sources: try the cache and fast public endpoints first. Use a headless browser only as a last resort.
 
-## Flujo
+## Workflow
 
-1. **Validar la entrada** (formato del identificador) antes de consultar.
-2. **Definir el dato exacto** y la frescura aceptable.
-3. **Proponer 2+ fuentes** independientes.
-4. **Consultar en tandas**; ante 429/403, backoff y cambio de vía.
-5. **Cruzar**: si dos fuentes discrepan, reportar la discrepancia; no elegir
-   una por intuición.
-6. **Registrar** `source`, `observed_at`, `evidence_id` por campo.
+1. **Validate the input** (identifier format) before querying.
+2. **Define the exact data needed** and how recent it must be.
+3. **Propose 2+ independent sources**.
+4. **Query in batches**; on a 429/403 response, back off and switch routes.
+5. **Cross-check**: if two sources disagree, report the discrepancy. Do not pick one on intuition.
+6. **Record** `source`, `observed_at`, and `evidence_id` for each field.
 
-## Evidencia
+## Evidence
 
-- Campos enmascarados por la fuente se conservan tal cual. Nunca completar los
-  dígitos faltantes.
-- Distinguir "dato de fuente" de "hecho confirmado por dos fuentes".
-- No convertir una dirección de fuente en domicilio actual confirmado.
+- Keep fields masked by the source exactly as shown. Never fill in missing digits.
+- Distinguish "data from a source" from a "fact confirmed by two sources."
+- Do not treat an address listed by a source as a confirmed current address.
 
-## Datos personales
+## Personal Data
 
-- No publicar datos reales en issues, tests o logs.
-- Retención mínima: el dato vive en el expediente del encargo; al cerrar, limpiar.
+- Do not publish real personal data in issues, tests, or logs.
+- Minimize retention: keep the data in the assignment's case file and remove it when the assignment is closed.
 
-## Reglas
+## Rules
 
-- No inventar identidad, domicilio ni vínculos.
-- Fuentes, sesiones y alcance: los define el operador/harness.
+- Do not invent identities, addresses, or links.
+- The operator/harness sets the sources, sessions, and scope.

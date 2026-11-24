@@ -12,39 +12,38 @@ metadata:
 
 # Scrapling Web Scraping — v0.4.9
 
-
-
-Framework de alta performance para scraping con bypass anti-bot (Cloudflare Turnstile), Spiders Scrapy-like, CLI, MCP server, y parseo adaptativo.
+High-performance framework for scraping with anti-bot bypass (Cloudflare
+Turnstile), Scrapy-like Spiders, CLI, MCP server, and adaptive parsing.
 
 **Repo**: https://github.com/D4Vinci/Scrapling
 
-## Configuración del Entorno
+## Environment setup
 
 - **Venv**: `$HOME/automatizaciones/scrapling_env`
 - **Python**: `$HOME/automatizaciones/scrapling_env/bin/python3`
-- **Versión**: 0.4.9 (actualizada Jun 2026)
+- **Version**: 0.4.9 (updated Jun 2026)
 
-## CLI (nuevo en v0.4)
+## CLI (new in v0.4)
 
-Sin código — extracción directa desde terminal:
+No code — direct extraction from the terminal:
 
 ```bash
-# HTTP básico
+# Basic HTTP
 scrapling extract get "https://ejemplo.com" "resultado.txt"
 
 # Stealthy (Cloudflare bypass)
 scrapling extract stealthy-fetch "https://sitio-protegido.com" "data.md"
 
-# Fetch dinámico (JS/React)
+# Dynamic fetch (JS/React)
 scrapling extract fetch "https://spa-ejemplo.com" "output.html"
 ```
 
-Formatos output: `.txt`, `.md`, `.html`.
+Output formats: `.txt`, `.md`, `.html`.
 
 ## Fetchers
 
-### 1. StealthyFetcher — Cloudflare bypass (nuevo en v0.4)
-Bypass Turnstile e interstitial de Cloudflare out of the box.
+### 1. StealthyFetcher — Cloudflare bypass (new in v0.4)
+Bypasses Turnstile and the Cloudflare interstitial out of the box.
 
 ```python
 from scrapling.fetchers import StealthyFetcher, StealthySession
@@ -53,14 +52,14 @@ from scrapling.fetchers import StealthyFetcher, StealthySession
 page = StealthyFetcher.fetch('https://nopecha.com/demo/cloudflare')
 data = page.css('#padded_content a').getall()
 
-# Con sesión persistente (mantiene browser abierto)
+# With a persistent session (keeps the browser open)
 with StealthySession(headless=True, solve_cloudflare=True) as session:
     page = session.fetch('https://sitio-protegido.com')
     data = page.css('.clase-elemento').getall()
 ```
 
-### 2. DynamicFetcher — Sitios JS/React/Vue
-Renderiza con Playwright, espera network idle.
+### 2. DynamicFetcher — JS/React/Vue sites
+Renders with Playwright, waits for network idle.
 
 ```python
 from scrapling.fetchers import DynamicFetcher, DynamicSession
@@ -69,14 +68,14 @@ from scrapling.fetchers import DynamicFetcher, DynamicSession
 page = DynamicFetcher.fetch('https://quotes.toscrape.com/')
 data = page.xpath('//span[@class="text"]/text()').getall()
 
-# Con sesión
+# With session
 with DynamicSession(headless=True, network_idle=True) as session:
     page = session.fetch('https://spa-site.com', load_dom=False)
     data = page.css('.resultado').getall()
 ```
 
-### 3. Fetcher HTTP básico
-Requests con TLS fingerprint impersonation + HTTP/3.
+### 3. Basic HTTP Fetcher
+Requests with TLS fingerprint impersonation + HTTP/3.
 
 ```python
 from scrapling.fetchers import Fetcher, FetcherSession
@@ -84,14 +83,14 @@ from scrapling.fetchers import Fetcher, FetcherSession
 page = Fetcher.get('https://quotes.toscrape.com/')
 quotes = page.css('.quote .text::text').getall()
 
-# Con sesión
+# With session
 with FetcherSession(impersonate='chrome') as session:
     page = session.get('https://quotes.toscrape.com/', stealthy_headers=True)
 ```
 
-## Spiders — Crawling completo (nuevo en v0.4)
+## Spiders — full crawling (new in v0.4)
 
-Scrapy-like con pause/resume, concurrencia configurable, export a JSON.
+Scrapy-like with pause/resume, configurable concurrency, export to JSON.
 
 ```python
 from scrapling.spiders import Spider, Response
@@ -108,44 +107,44 @@ class QuotesSpider(Spider):
                 'author': quote.css('.author::text').get(),
             }
 
-# Ejecutar
+# Run
 result = QuotesSpider.run()
 
-# Exportar
+# Export
 result.items.to_json('quotes.json')
 result.items.to_jsonl('quotes.jsonl')
 
-# Streaming (nuevo)
+# Streaming (new)
 async for item in result.stream():
     print(item)
 
-# Pause/Resume: Ctrl+C guarda estado, re-ejecutar con mismo crawldir retoma
+# Pause/Resume: Ctrl+C saves state; re-running with the same crawldir resumes
 ```
 
-## Scraping Adaptativo
+## Adaptive scraping
 
-Cuando el sitio cambia el HTML, Scrapling relocaliza elementos por similitud:
+When the site changes its HTML, Scrapling relocates elements by similarity:
 
 ```python
-# Guarda estructura de referencia
+# Save the reference structure
 elements = page.css('.precio', auto_save=True)
 
-# Tras cambio en la web — lo encuentra igual
+# After a change on the site — it still finds it
 elements = page.css('.precio', adaptive=True)
 
-# Buscar elementos similares (nuevo)
+# Find similar elements (new)
 similar = page.find_similar(elemento_referencia)
 ```
 
-## MCP Server (nuevo en v0.4)
+## MCP Server (new in v0.4)
 
-Servidor MCP integrado para AI-assisted scraping (Claude, Cursor, etc.)
+Integrated MCP server for AI-assisted scraping (Claude, Cursor, etc.)
 
 ```bash
 scrapling mcp
 ```
 
-Extrae contenido específico antes de pasarlo al LLM, reduciendo tokens.
+Extracts specific content before passing it to the LLM, reducing tokens.
 
 ## Proxy Rotation
 
@@ -155,36 +154,57 @@ from scrapling.utilities import ProxyRotator
 
 rotator = ProxyRotator(
     proxies=['http://proxy1:port', 'http://proxy2:port'],
-    strategy='cyclic'  # o 'custom'
+    strategy='cyclic'  # or 'custom'
 )
 
 with StealthySession(proxy=rotator) as session:
     page = session.fetch('https://sitio.com')
 ```
 
-## Interactive Shell (nuevo)
+## Interactive Shell (new)
 
 ```bash
 scrapling shell
 # IPython-based, shortcuts, curl-to-scrapling conversion
 ```
 
-## Flujo: códigos promocionales en checkouts JS
+## Flow: promo codes in JS checkouts
 
-1. Abre la URL exacta del checkout y conserva sus parámetros de producto, correo y vehículo; no pruebes el cupón en otro slug o pack porque las campañas suelen restringirse por `productId`.
-2. Extrae los chunks JavaScript cargados por la página y busca `discountCode`, `validateCode`, `findCode`, `billingDiscountApiUrl` y `/validation`; el bundle suele revelar el endpoint interno y la lista de productos permitidos aunque el HTML no la muestre.
-3. Consulta primero el registro público del código (`/api/discount/codes/<código>` cuando el frontend lo exponga) para obtener estado de campaña, porcentaje/monto, fechas, límite de usos y `allowed_products`. Luego valida explícitamente el código contra el `productId` seleccionado usando la ruta de validación que indique el bundle (normalmente `/codes/<código>/validation?products=<ids>`).
-4. Descubre candidatos en este orden: URLs indexadas con `descuento=` o `codigo=`, páginas oficiales y campañas visibles; después prueba variantes plausibles en lotes pequeños. Deduplica candidatos y registra cada resultado como válido, vencido, inactivo, no encontrado o incompatible.
-5. Verifica el descuento en el resumen renderizado del checkout antes de afirmar que sirve. Si solo responde el endpoint de consulta pero no se confirma el total final, dilo como “registrado” y no como “aplicable”.
-6. Entrega el código, descuento, producto compatible, vigencia y precio final; si hay pack preseleccionado, calcula y muestra también la alternativa “solo producto” para evitar que el usuario pague por un adicional no solicitado.
+1. Open the exact checkout URL and preserve its product, email, and vehicle
+   parameters; do not try the coupon on another slug or pack because campaigns are
+   usually restricted by `productId`.
+2. Extract the JavaScript chunks loaded by the page and look for `discountCode`,
+   `validateCode`, `findCode`, `billingDiscountApiUrl`, and `/validation`; the
+   bundle usually reveals the internal endpoint and the list of allowed products
+   even when the HTML does not show them.
+3. Query the code's public record first (`/api/discount/codes/<code>` when the
+   frontend exposes it) to obtain campaign status, percentage/amount, dates, usage
+   limit, and `allowed_products`. Then explicitly validate the code against the
+   selected `productId` using the validation route indicated by the bundle
+   (normally `/codes/<code>/validation?products=<ids>`).
+4. Discover candidates in this order: indexed URLs with `descuento=` or
+   `codigo=`, official pages, and visible campaigns; then try plausible variants
+   in small batches. Deduplicate candidates and record each result as valid,
+   expired, inactive, not found, or incompatible.
+5. Verify the discount in the rendered checkout summary before claiming it works.
+   If only the query endpoint responds but the final total is not confirmed, say
+   "registered" and not "applicable".
+6. Deliver the code, discount, compatible product, validity, and final price; if
+   there is a preselected pack, also calculate and show the "product only"
+   alternative so the user does not pay for an unrequested add-on.
 
-Valida una campaña pública con la ruta que ya usa el frontend y dentro del alcance que autorice el operador; documenta las consultas realizadas.
+Validate a public campaign with the route the frontend already uses and within
+the scope the operator authorizes; document the queries made.
 
 ## Pitfalls & Tips
 
-- **Sistema**: Playwright requiere `python3 -m playwright install --with-deps chromium` con sudo si falta
-- **Adaptive**: usar `auto_save=True` en la primera corrida para que aprenda la estructura
-- **Spiders**: usar `crawler_concurrency` entre 5-10 para evitar bans
-- **StealthySession**: si no resuelve Cloudflare, probar `google_search=True` (simula búsqueda desde Google)
-- **MCP**: correr `scrapling mcp` en background para usar desde Cursor/Claude
-- **Cupones**: no confundas que `/codes/<código>` devuelva una campaña con que el checkout la acepte; estado, fecha y `allowed_products` deben coincidir con el producto seleccionado y el total final debe reflejar el descuento.
+- **System**: Playwright requires `python3 -m playwright install --with-deps
+  chromium` with sudo if missing.
+- **Adaptive**: use `auto_save=True` on the first run so it learns the structure.
+- **Spiders**: use `crawler_concurrency` between 5-10 to avoid bans.
+- **StealthySession**: if it does not solve Cloudflare, try `google_search=True`
+  (simulates a search from Google).
+- **MCP**: run `scrapling mcp` in the background to use it from Cursor/Claude.
+- **Coupons**: do not confuse `/codes/<code>` returning a campaign with the
+  checkout accepting it; status, date, and `allowed_products` must match the
+  selected product, and the final total must reflect the discount.

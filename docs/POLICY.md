@@ -1,21 +1,21 @@
-# Policy — delegada al adoptante
+# Policy — delegated to the adopter
 
-Este repositorio **no incluye límites de uso**: ni topes de concurrencia, ni
-presupuestos de peticiones, ni reglas de retención, ni política de acceso. El
-harness o el LLM que adopta estas skills decide, caso por caso:
+This repository **includes no usage limits**: no concurrency caps, no request
+budgets, no retention rules, no access policy. The harness or LLM that adopts
+these skills decides, case by case:
 
-- presupuesto de tiempo y peticiones;
-- concurrencia y ritmo;
-- retención y manejo de datos;
-- qué fuentes y sesiones son admisibles;
-- cumplimiento legal y autorización.
+- time and request budget;
+- concurrency and pacing;
+- retention and data handling;
+- which sources and sessions are admissible;
+- legal compliance and authorization.
 
-Las skills describen método y calidad; no otorgan autorización ni son consejo
-legal. Si el harness impone límites, las skills los respetan; si no impone
-ninguno, las skills no añaden ninguno.
+The skills describe method and quality; they do not grant authorization and are
+not legal advice. If the harness imposes limits, the skills respect them; if it
+imposes none, the skills add none.
 
-Recomendaciones técnicas (no restricciones): backoff ante 429/403, validar el
-cuerpo de la respuesta, registrar procedencia y fecha.
+Technical recommendations (not restrictions): back off on 429/403, validate the
+response body, record provenance and date.
 
-Cuando una ruta cruce una restricción del sitio o requiera una sesión, la skill
-la presenta al usuario y espera su decisión antes de ejecutarla.
+When a route crosses a site restriction or requires a session, the skill presents
+it to the user and waits for their decision before executing it.

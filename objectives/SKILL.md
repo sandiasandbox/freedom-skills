@@ -11,49 +11,47 @@ metadata:
     related_skills: [core, research, dev]
 ---
 
-# Objectives — de meta abierta a plan verificable
+# Objectives — from an open-ended goal to a verifiable plan
 
-Descompone un objetivo libre en lo que debe producir, lo que no debe producir,
-por qué existe y cómo se comprobará. No impone una metodología rígida.
+Break down an open-ended goal into what it should produce, what it shouldn't produce, why it exists, and how to verify it. This doesn't impose a rigid methodology.
 
 ## When to Use
 
-- La meta es vaga ("investiga X", "consigue Y") y hay que acotarla sin perderla.
-- Hay que decidir el alcance antes de gastar consultas o tiempo.
-- Se necesita un plan que otro agente pueda ejecutar y auditar.
+- The goal is vague (“research X,” “get Y”), and you need to narrow it without losing sight of it.
+- You need to decide the scope before spending queries or time.
+- You need a plan another agent can execute and audit.
 
-## Contrato de objetivo (META)
+## Objective Contract (META)
 
-JSON válido; sin comentarios dentro del objeto:
+Valid JSON; no comments inside the object:
 
 ```json
 {
   "id": "uuid",
-  "title": "Verificar perfil de consultor",
-  "why": "Decidir si contratar; necesito evidencia pública suficiente",
-  "scope": "Alcance y fuentes definidos por el operador",
-  "non_objects": ["no inventar datos", "no acceder a cuentas privadas", "no reducir a dataset crudo"],
+  "title": "Verify a consultant's profile",
+  "why": "Decide whether to hire; I need sufficient public evidence",
+  "scope": "Scope and sources defined by the operator",
+  "non_objects": ["don't invent data", "don't access private accounts", "don't reduce the result to a raw dataset"],
   "actuation": "open",
-  "required": ["identidad", "trayectoria", "contradicciones"],
+  "required": ["identity", "professional history", "contradictions"],
   "rejection": ["fuente_bloqueada", "sin_evidencia", "fuera_de_alcance"]
 }
 ```
 
-- `actuation: open` → el agente propone vías. `constrained` → solo las definidas.
-- `required` son los entregables que deben existir al cerrar.
-- `rejection` son las condiciones para detener y reportar.
+- `actuation: open` → the agent proposes routes. `constrained` → only the specified routes.
+- `required` lists the deliverables that must exist at closeout.
+- `rejection` lists the conditions for stopping and reporting.
 
-## Pasos
+## Steps
 
-1. **Ruptura**: qué produce, quién lo consume, qué lo invalida.
-2. **Vías**: 2+ rutas independientes con su costo estimado.
-3. **Plan**: secuencia, hitos, evidencia por hito, presupuesto.
-4. **Ejecución**: tandas acotadas; registrar procedencia.
-5. **Cierre**: entregables, cobertura, incertidumbres y siguiente paso.
+1. **Breakdown**: what it produces, who uses it, what invalidates it.
+2. **Routes**: 2+ independent routes with their estimated costs.
+3. **Plan**: sequence, milestones, evidence for each milestone, budget.
+4. **Execution**: bounded batches; record provenance.
+5. **Closeout**: deliverables, coverage, uncertainties, and next step.
 
-## Reglas
+## Rules
 
-- No convertir una meta exploratoria en una promesa de resultado.
-- Si el alcance crece a miles de registros o a recolección continua, se
-  renegocia como proyecto aparte.
-- El plan se ajusta con la evidencia; no se fuerza el plan contra los datos.
+- Don't turn an exploratory goal into a promise of results.
+- If the scope grows to thousands of records or continuous collection, renegotiate it as a separate project.
+- Adjust the plan to fit the evidence; don't force it against the data.

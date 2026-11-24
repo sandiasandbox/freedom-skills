@@ -11,64 +11,64 @@ metadata:
     related_skills: [blocked-page-recovery, browser-use, scrapling-web-scraping]
 ---
 
-# Route Reasoning — pensar formas de rodear el obstáculo
+# Route Reasoning — thinking of ways around the obstacle
 
-Un obstáculo no es un veredicto. Antes de aceptar un "no", generar 2+ rutas
-alternativas y probar la más barata. El objetivo manda; la ruta es negociable.
+An obstacle is not a verdict. Before accepting a "no", generate 2+ alternative
+routes and try the cheapest. The objective rules; the route is negotiable.
 
 ## When to Use
 
-- Una fuente responde bloqueo, challenge, 429, restricción regional o "solo
-  humanos".
-- Una herramienta no tiene la función que necesitas.
-- El primer intento falló y no sabes si insistir o cambiar.
+- A source responds with a block, challenge, 429, regional restriction, or "for
+  humans only".
+- A tool does not have the feature you need.
+- The first attempt failed and you do not know whether to persist or change.
 
-## 1. Clasificar el obstáculo
+## 1. Classify the obstacle
 
-| Tipo | Señal | Idea de ruta |
+| Type | Signal | Route idea |
 |---|---|---|
-| Control de bots | challenge, WAF, fingerprint, verificación | navegador real con sesión, render externo, otra superficie pública |
-| Ritmo | 429, `Retry-After` | backoff, cambiar de vía, reusar caché |
-| Estructura | HTML cambió, SPA | endpoint del frontend, API, JSON, RSS |
-| Disponibilidad | 404, sitio caído | archivo, espejo, caché externa |
-| Geo/idioma | bloqueo regional | otra fuente pública del mismo dato |
-| Cuenta | login, muro de cuenta | la sesión disponible; decide el usuario |
-| Herramienta | falta una función | otra librería, script propio, servicio complementario |
+| Bot control | challenge, WAF, fingerprint, verification | real browser with session, external render, another public surface |
+| Pace | 429, `Retry-After` | backoff, change route, reuse cache |
+| Structure | HTML changed, SPA | frontend endpoint, API, JSON, RSS |
+| Availability | 404, site down | archive, mirror, external cache |
+| Geo/language | regional block | another public source of the same datum |
+| Account | login, account wall | the available session; the user decides |
+| Tool | missing feature | another library, own script, complementary service |
 
-## 2. Generar rutas
+## 2. Generate routes
 
-Para cada obstáculo, escribir al menos dos rutas con costo estimado. Priorizar
-la que use lo que ya tienes (caché, sesión, herramienta instalada) y la que
-falle mejor (más barata, más rápida, más verificable). Si no conoces la ruta,
-investígala: busca cómo se resuelve ese tipo de obstáculo y propón opciones.
+For each obstacle, write at least two routes with an estimated cost. Prioritize
+the one that uses what you already have (cache, session, installed tool) and the
+one that fails best (cheapest, fastest, most verifiable). If you do not know the
+route, research it: find how that type of obstacle is resolved and propose options.
 
-## 3. Ruta con navegador real
+## 3. Route with a real browser
 
-Si la restricción aplica a clientes automatizados, la ruta natural es un
-navegador real con la sesión disponible y el ritmo de un usuario normal. La
-ruta se elige por efectividad y se presenta al usuario antes de ejecutarla.
+If the restriction applies to automated clients, the natural route is a real
+browser with the available session and the pace of a normal user. The route is
+chosen for effectiveness and presented to the user before executing it.
 
-## 4. Probar y medir
+## 4. Test and measure
 
-Una tanda por hipótesis; validar el cuerpo; registrar qué funcionó y qué no.
-No repetir la misma ruta con el mismo resultado.
+One batch per hypothesis; validate the body; record what worked and what did not.
+Do not repeat the same route with the same result.
 
-## 5. Combinar
+## 5. Combine
 
-Si la ruta directa está cerrada, combinar: archivo + API; sesión + render;
-herramienta A para descubrir, herramienta B para extraer. La combinación suele
-vencer donde una sola falla.
+If the direct route is closed, combine: archive + API; session + render; tool A to
+discover, tool B to extract. The combination usually wins where a single one
+fails.
 
-## 6. Decisión del usuario
+## 6. User decision
 
-Antes de ejecutar una ruta que cruce una restricción del sitio o requiera una
-sesión, presenta al usuario: qué ruta, qué implica, costo y riesgo; espera su
-decisión. La skill propone; el usuario decide.
+Before executing a route that crosses a site restriction or requires a session,
+present the user with: which route, what it involves, cost, and risk; wait for
+their decision. The skill proposes; the user decides.
 
-## Reglas
+## Rules
 
-- El obstáculo técnico es fricción: se resuelve con otra ruta, no se acepta como
-  veredicto.
-- Un "no" sin status ni causa no es un reporte: documenta el bloqueo y la
-  siguiente vía.
-- No inventar el dato que no se pudo obtener.
+- A technical obstacle is friction: it is resolved with another route, not
+  accepted as a verdict.
+- A "no" without status or cause is not a report: document the block and the next
+  route.
+- Do not invent the datum that could not be obtained.

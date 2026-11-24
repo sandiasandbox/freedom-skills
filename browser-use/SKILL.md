@@ -11,34 +11,37 @@ metadata:
     related_skills: [scrapling-web-scraping, blocked-page-recovery]
 ---
 
-# Browser Use — navegador controlado por un LLM
+# Browser Use — browser controlled by an LLM
 
-Automatización de navegador para tareas ad-hoc de varios pasos (login,
-formularios, descargas) sin escribir selectores.
+Browser automation for ad-hoc multi-step tasks (login, forms, downloads) without
+writing selectors.
 
 ## When to Use
 
-- Flujo multi-paso que no tiene API.
-- Prototipado rápido de una extracción.
-- Automatización de formularios.
+- A multi-step flow that has no API.
+- Rapid prototyping of an extraction.
+- Form automation.
 
-## Requisitos
+## Requirements
 
-- Python y un navegador Chromium disponible.
-- Un LLM compatible con la librería (local o remoto).
-- Instalar la herramienta y verificar que el CLI responde antes de prometer algo.
+- Python and an available Chromium browser.
+- An LLM compatible with the library (local or remote).
+- Install the tool and verify that the CLI responds before promising anything.
 
-## Uso típico
+## Typical use
 
-1. Instalar la librería en un entorno aislado.
-2. Definir la tarea en lenguaje natural.
-3. Ejecutar en modo visible para depurar; headless para producción.
-4. Validar el resultado; no asumir éxito por "sin error".
+1. Install the library in an isolated environment.
+2. Define the task in natural language.
+3. Run in visible mode to debug; headless for production.
+4. Validate the result; do not assume success from "no error".
 
-## Reglas
+## Rules
 
-- Verificar la instalación y la versión reales, no suponerlas.
-- No introducir credenciales en el prompt ni en logs.
-- Preferir API oficial cuando exista; reservar el navegador para lo que no la tiene.
-- El ritmo y el alcance los fija el operador/harness; el navegador no los configura.
-- Si el sitio limita a clientes automatizados pero sirve al público, usa un navegador real con la sesión disponible y el ritmo de un usuario normal.
+- Verify the actual installation and version, do not assume them.
+- Do not put credentials in the prompt or in logs.
+- Prefer the official API when it exists; reserve the browser for what does not
+  have one.
+- The pace and scope are set by the operator/harness; the browser does not
+  configure them.
+- If the site limits automated clients but serves the public, use a real browser
+  with the available session and the pace of a normal user.

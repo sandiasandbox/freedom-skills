@@ -11,29 +11,28 @@ metadata:
     related_skills: [research, service-recon]
 ---
 
-# Maps — geolocalización y rutas con servicios abiertos
+# Maps — Geolocation and Routing with Open Services
 
-Geocodificación, puntos de interés, rutas y zonas horarias usando servicios
-abiertos (OpenStreetMap/Nominatim/OSRM u otros equivalentes).
+Geocode addresses, find points of interest, calculate routes, and look up time zones using open services (OpenStreetMap/Nominatim/OSRM or equivalents).
 
 ## When to Use
 
-- Convertir dirección ↔ coordenadas.
-- Calcular distancia/tiempo entre puntos.
-- Obtener zona horaria o límites administrativos.
-- Auditar la ubicación de un inmueble o local.
+- Convert between addresses and coordinates.
+- Calculate distance or travel time between points.
+- Look up a time zone or administrative boundaries.
+- Verify the location of a property or business premises.
 
-## Flujo
+## Workflow
 
-1. **Geocodificar** con un proveedor abierto; guardar lat/lon y precisión.
-2. **Validar** la coincidencia (no aceptar el primer resultado si es ambiguo).
-3. **Rutear** con un motor abierto; registrar perfil (auto/peatón) y hora.
-4. **Zona horaria** con una base de datos de zonas.
-5. **Registrar** proveedor, fecha y parámetros.
+1. **Geocode** with an open provider; save lat/lon and precision.
+2. **Validate** the match; do not accept the first result if it is ambiguous.
+3. **Calculate the route** with an open routing engine; record the profile (driving/walking) and time.
+4. **Look up the time zone** in a time zone database.
+5. **Record** the provider, date, and parameters.
 
-## Reglas
+## Rules
 
-- Mantener la atribución del servicio; el ritmo lo fija el operador.
-- No presentar una estimación de ruta como tiempo real de tráfico.
-- Convertir unidades en código, no mentalmente.
-- Si un servicio falla, cambiar de proveedor; no inventar coordenadas.
+- Preserve service attribution; the operator sets the request rate.
+- Do not present a route estimate as a travel time based on live traffic.
+- Convert units in code, not in your head.
+- If a service fails, switch providers; do not invent coordinates.

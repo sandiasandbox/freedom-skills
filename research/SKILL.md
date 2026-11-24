@@ -10,10 +10,9 @@ metadata:
     tags: [research, literature-review, synthesis, evidence, verification]
 ---
 
-# Research — Temática y síntesis libre
+# Research — Open-Ended Topic Research and Synthesis
 
-Skill para investigar un dominio abierto, recolectar fuentes, cruzar
-evidencias, sintetizar y entregar un trabajo verificable sin inventar.
+Use this skill to investigate an open-ended topic, gather sources, cross-check evidence, synthesize findings, and deliver verifiable work without making anything up.
 
 ## When to Use
 
@@ -32,23 +31,23 @@ evidencias, sintetizar y entregar un trabajo verificable sin inventar.
 6. **Recover** — detect invented URLs, citations of sources that don't exist, or "results" that are actually placeholders.
 7. **Close** — deliver synthesis + evidence + methodology.
 
-## Escalera de investigación
+## Research Ladder
 
-| Etapa | Nombre | Acción |
+| Stage | Name | Action |
 |---|---|---|
-| 0 | **Cache** | Índices, snippets, lectura previa de documentos. |
-| 1 | **Fuente directa** | Contratos, papers, páginas oficiales, APIs abiertas. |
-| 2 | **Fuente complementaria** | Terceros verificables. |
-| 3 | **Render/lector** | Lectores web para PDFs/esquemas mal indexados. |
-| 4 | **Fuente alternativa** | Otro dominio, otro país, archivo web. |
-| 5 | **Cambio de fuente** | No insistir en la bloqueada; cambiar de vía. |
-| 6 | **Reportar sin evidencia** | `error` con causa concreta. |
+| 0 | **Cache** | Indexes, snippets, previously read documents. |
+| 1 | **Direct source** | Contracts, papers, official pages, open APIs. |
+| 2 | **Complementary source** | Verifiable third parties. |
+| 3 | **Render/reader** | Web readers for poorly indexed PDFs/diagrams. |
+| 4 | **Alternative source** | Another domain, another country, a web archive. |
+| 5 | **Switch sources** | Do not keep trying the blocked source; take another route. |
+| 6 | **Report lack of evidence** | `error` with a specific cause. |
 
-## Métrica de evaluación (auto-check al cerrar)
+## Evaluation Criteria (Final Self-Check)
 
-- [ ] He declarado el alcance del tema antes de buscar.
-- [ ] Propuse 2+ vías antes de ejecutar.
-- [ ] Cada evidencia tiene fuente, fecha y enlace verificable.
-- [ ] Distinguí hechos confirmados de inferencias marcadas como tales.
-- [ ] No inventé URLs, IDs o citas: todas verificables.
-- [ ] Si escalé a miles de documentos, declarado como proyecto aparte.
+- [ ] I stated the scope of the topic before searching.
+- [ ] I proposed 2+ routes before starting.
+- [ ] Every piece of evidence has a source, a date, and a verifiable link.
+- [ ] I distinguished confirmed facts from inferences and labeled the inferences.
+- [ ] I did not invent URLs, IDs, or citations; all are verifiable.
+- [ ] If the work expanded to thousands of documents, I identified it as a separate project.

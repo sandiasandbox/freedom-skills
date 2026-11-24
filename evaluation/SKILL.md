@@ -11,50 +11,49 @@ metadata:
     related_skills: [research, dev, search-first-workflow]
 ---
 
-# Evaluation — juzgar una herramienta contra el trabajo real
+# Evaluation — judge a tool against the real job
 
-Veredicto con evidencia, no una discusión abierta.
+Give a verdict backed by evidence, not an open-ended discussion.
 
 ## When to Use
 
-- "¿Qué te parece este repo/herramienta?"
-- Decidir entre adoptar algo externo o mantener el stack actual.
-- Un proyecto llamativo no encaja con el trabajo real.
+- “What do you think of this repo/tool?”
+- You need to decide whether to adopt something external or keep the current stack.
+- A flashy project doesn't fit the real job.
 
-## Regla central
+## Central Rule
 
-Evaluar contra el **trabajo a realizar**, no contra la novedad.
+Evaluate against the **job to be done**, not against novelty.
 
-## Ejes
+## Evaluation Criteria
 
-1. **Trabajo real**: una línea con la necesidad operativa.
-2. **Encaje vs desajuste**: dónde ayuda y dónde no, sin respuestas mezcladas.
-3. **Superficie de integración**: canales, datos, entrega, automatización,
-   seguridad, revisión humana.
-4. **Costo y complejidad**: demasiados agentes, modelos caros, infra pesada.
-5. **Frescura de evidencia**: commits recientes, issues de fiabilidad.
-6. **Licencia**: leer el archivo `LICENSE`, no solo el metadato.
+1. **Real job**: state the operational need in one line.
+2. **Fit vs. mismatch**: separate where it helps from where it doesn't.
+3. **Integration surface**: channels, data, delivery, automation, security, human review.
+4. **Cost and complexity**: too many agents, expensive models, heavy infrastructure.
+5. **Freshness of evidence**: recent commits, reliability issues.
+6. **License**: read the `LICENSE` file, not just the metadata.
 
-## Verificación
+## Verification
 
-1. Declarar el trabajo y la promesa evaluada.
-2. Inspeccionar el código y las pruebas; identificar límites documentados.
-3. Reproducir el entorno sin tocar producción.
-4. Correr pruebas focalizadas de la promesa.
-5. Correr la suite y los checks estáticos.
-6. Clasificar cada fallo: defecto, test obsoleto, dato faltante, entorno.
-7. Comprobar que las pruebas validan la promesa del usuario.
-8. Veredicto directo y siguiente paso mínimo.
+1. State the job and the promise being evaluated.
+2. Inspect the code and tests; identify documented limits.
+3. Reproduce the environment without touching production.
+4. Run tests focused on the promise.
+5. Run the test suite and static checks.
+6. Classify each failure: defect, outdated test, missing data, environment.
+7. Check that the tests validate the promise made to the user.
+8. Give a direct verdict and the smallest next step.
 
-## Veredictos
+## Verdicts
 
-- Adoptar como núcleo.
-- Usar como subsistema / inspiración.
-- No adoptar; copiar el patrón.
-- Piloto acotado primero.
+- Adopt as a core component.
+- Use as a subsystem or as inspiration.
+- Don't adopt; copy the pattern.
+- Run a limited pilot first.
 
-## Reglas
+## Rules
 
-- Estrellas no son madurez de producción.
-- Un subconjunto verde no es evidencia de la promesa.
-- No recomendar uso real cuando falta la evidencia decisiva.
+- Stars don't indicate production maturity.
+- A passing subset of tests is not evidence that the promise holds.
+- Don't recommend real-world use when the decisive evidence is missing.

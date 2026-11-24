@@ -13,65 +13,56 @@ metadata:
 
 # Core — meta-execution loop
 
-Convierte un objetivo abierto en una trayectoria verificable. No es un
-framework ni un CLI: es la disciplina que cualquier agente sigue en cualquier
-dominio.
+Turn an open-ended goal into a verifiable course of action. This isn't a framework or a CLI: it's a discipline any agent can follow in any domain.
 
 ## When to Use
 
-- El objetivo admite más de una vía y no hay una instrucción única.
-- Ya falló una ruta y hay que decidir si insistir o pivotar.
-- Hay que entregar un resultado con evidencia y cobertura.
+- The goal admits more than one route, and there's no single instruction to follow.
+- A route has already failed, and you need to decide whether to persist or pivot.
+- You need to deliver a result with evidence and coverage.
 
 ## The loop
 
-1. **Fijar el objetivo**: qué se necesita probar o producir, frescura y
-   formato de evidencia. Una frase.
-2. **Nombrar 2+ vías** independientes antes de ejecutar.
-3. **Ejecutar en tandas** y medir latencia, aciertos y fallos.
-4. **Validar el cuerpo, no el status**: un 200 puede ser un challenge, un
-   redirect o una página de rate-limit.
-5. **Registrar procedencia**: fuente, URL, fecha, `evidence_id`.
-6. **Corroborar** con una fuente independiente antes de declarar un hecho.
-7. **Recuperar**: si detectas un dato inventado o una URL inexistente, vuelve
-   al último estado real y repórtalo.
-8. **Cerrar** con evidencia, cobertura y limitaciones.
+1. **Set the goal**: what needs to be proven or produced, how current it must be, and the evidence format. One sentence.
+2. **Name 2+ independent routes** before acting.
+3. **Work in batches** and measure latency, successes, and failures.
+4. **Validate the body, not the status**: a 200 can be a challenge, a redirect, or a rate-limit page.
+5. **Record provenance**: source, URL, date, `evidence_id`.
+6. **Corroborate** with an independent source before declaring something a fact.
+7. **Recover**: if you detect a made-up data point or a nonexistent URL, go back to the last verified state and report it.
+8. **Close out** with evidence, coverage, and limitations.
 
 ## Route ladder (contextual)
 
-| Orden | Vía | Cuándo |
+| Order | Route | When |
 |---|---|---|
-| 0 | Cache / snapshot local | Ya existe el dato o un intento previo. |
-| 1 | Fuente directa (API/HTML sin JS) | Público y estable. |
-| 2 | Endpoint interno del frontend | El dato vive detrás de una SPA. |
-| 3 | Render / reader headless | JS obligatorio o contenido dinámico. |
-| 4 | Archivo / espejo / caché externa | El original bloquea o desapareció. |
-| 5 | Herramienta complementaria | Otra librería, servicio o script. |
-| 6 | Reportar con evidencia | Status, causa, tiempo, siguiente vía. |
+| 0 | Local cache / snapshot | The data or a prior attempt already exists. |
+| 1 | Direct source (API/HTML without JS) | Public and stable. |
+| 2 | Internal frontend endpoint | The data lives behind an SPA. |
+| 3 | Headless rendering / reader | JS is required or the content is dynamic. |
+| 4 | Archive / mirror / external cache | The original blocks access or has disappeared. |
+| 5 | Complementary tool | Another library, service, or script. |
+| 6 | Report with evidence | Status, cause, time, next route. |
 
-El orden es una guía, no un rito: se elige por costo, frescura y veracidad.
+The order is a guide, not a ritual: choose by cost, freshness, and accuracy.
 
-## Ritmo
+## Pacing
 
-El harness fija concurrencia y presupuesto. Como técnica, ante 429/403 conviene
-backoff y cambio de vía; insistir en ráfaga es lo que falla.
+The harness sets concurrency and budget. When you encounter a 429/403, back off and change routes; hammering the same route is what fails.
 
-## Evidencia y cobertura
+## Evidence and Coverage
 
-- Todo hecho lleva `source`, `observed_at`, `evidence_id`.
-- Cobertura explícita: **verificado**, **parcial**, **descartado con causa** o
-  **no resuelto**.
-- No se llama "universo completo" a una muestra. Una captura histórica no es
-  dato actual.
+- Every fact comes with `source`, `observed_at`, and `evidence_id`.
+- State coverage explicitly: **verified**, **partial**, **ruled out with a reason**, or **unresolved**.
+- Don't call a sample the “entire population.” A historical snapshot isn't current data.
 
-## Anti-ficción
+## No Fabrication
 
-- Nunca inventar datos, URLs, IDs ni "resultado aproximado".
-- `null` no es `false`; inaccesible no es "sin hallazgos".
-- Coincidencia no es identidad; HTTP 200 no es contenido válido.
-- Verificar al menos un caso real antes de cerrar.
+- Never invent data, URLs, IDs, or an “approximate result.”
+- `null` isn't `false`; inaccessible doesn't mean “no findings.”
+- A match doesn't establish identity; HTTP 200 doesn't establish valid content.
+- Verify at least one real case before closing out.
 
-## Cierre
+## Closeout
 
-Entregar resultado, evidencia enlazable, incertidumbres y qué falta. Un "no se
-pudo" sin status ni causa no es un reporte.
+Deliver the result, evidence you can link to, uncertainties, and what's missing. “Couldn't do it” without a status or cause isn't a report.

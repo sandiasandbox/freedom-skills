@@ -11,74 +11,63 @@ metadata:
     related_skills: [evaluation, research, web-archive-recovery]
 ---
 
-# Marketplace Scan — comparar y rankear avisos
+# Marketplace Scan — Comparing and Ranking Listings
 
-Metodología para "búscame/compara <algo>" en portales de clasificados o
-marketplaces. No depende de un portal concreto: describe cómo cubrir el
-conjunto, deduplicar y puntuar con evidencia.
+A method for handling "find me/compare <something>" requests on classifieds sites or marketplaces. It does not depend on any particular site: it describes how to cover the set, deduplicate listings, and score them using evidence.
 
 ## When to Use
 
-- Comparar precios o unidades de un segmento concreto.
-- Auditar una lista de avisos entregada por el usuario.
-- Reconstruir el contexto histórico de una unidad (subasta, siniestro, etc.).
+- Compare prices or individual items in a specific segment.
+- Audit a list of listings supplied by the user.
+- Reconstruct an item's history (auction, accident, etc.).
 
-## 1. Fijar alcance
+## 1. Set the Scope
 
-Antes de abrir portales: modelo/segmento, años, presupuesto, región, campos
-obligatorios y si se busca cobertura total o una muestra. Registrar el alcance.
+Before opening any sites, define the model/segment, years, budget, region, and required fields, and decide whether the goal is full coverage or a sample. Record the scope.
 
-## 2. Definir comparables
+## 2. Define Comparables
 
-- Comparables directos: misma configuración, generación y motor.
-- Declarar los "similares" aceptados y los excluidos, con causa.
-- No llamar comparable a algo que comparte marca pero no configuración.
+- Direct comparables: same configuration, generation, and engine.
+- State which "similar" items were accepted and which were excluded, with reasons.
+- Do not call something comparable just because it shares the brand but not the configuration.
 
-## 3. Cobertura
+## 3. Coverage
 
-- Si el usuario entrega una lista, tratarla como universo inicial: enumerar y
-  auditar cada enlace.
-- Cada aviso queda: **leído**, **parcial**, **descartado con causa** o
-  **no resuelto**. Reconciliar los totales.
-- No llamar "universo completo" a una muestra.
+- If the user supplies a list, treat it as the initial set: enumerate and audit each link.
+- Mark each listing as **read**, **partial**, **excluded with reason**, or **unresolved**. Reconcile the totals.
+- Do not call a sample the "complete set."
 
-## 4. Deduplicación
+## 4. Deduplication
 
-- Agrupar por firma (año + km ± tolerancia + precio ± tolerancia).
-- Una coincidencia cercana es `posible duplicado`, no duplicado probado:
-  comparar fotos, versión, ubicación y texto antes de consolidar.
-- Si dos avisos declaran configuración distinta, elevarlo como contradicción.
+- Group by signature (year + km ± tolerance + price ± tolerance).
+- A close match is a possible duplicate (`posible duplicado`), not a confirmed duplicate: compare photos, trim, location, and text before merging.
+- If two listings state different configurations, flag the contradiction.
 
-## 5. Capas de precio
+## 5. Pricing Layers
 
-Mantener separadas: (1) avisos activos, (2) tasación o índice, (3) precio
-nuevo/lista. No promediar capas distintas ni presentarlas como transacciones.
+Keep these separate: (1) active listings, (2) appraisal or index, (3) new/list price. Do not average across layers or present them as transactions.
 
-## 6. Matriz de evidencia por candidato
+## 6. Evidence Matrix by Candidate
 
-| Campo | Estado |
+| Field | Status |
 |---|---|
-| Identidad / registro | confirmado / no verificado |
-| Precio y km | confirmado / declarado por vendedor |
-| Historial (subasta, siniestro) | confirmado / no verificado |
-| Documentos | abiertos / pendientes |
+| Identity / registration | confirmed / unverified |
+| Price and km | confirmed / seller-reported |
+| History (auction, accident) | confirmed / unverified |
+| Documents | opened / pending |
 
-Un campo confirmado no limpia los demás. `null` no es `false`.
+Confirming one field does not verify the rest. `null` is not `false`.
 
 ## 7. Ranking
 
-Puntuar con pesos explícitos (km, precio, año, configuración, frescura) y
-castigos declarados (fuera de zona, km alto, antecedente, dato crítico
-faltante). Distinguir "mejor sobre el papel" de "mejor documentado".
+Score with explicit weights (km, price, year, configuration, recency) and stated penalties (outside the region, high km, adverse history, missing critical data). Distinguish "best on paper" from "best documented."
 
-## 8. Informe
+## 8. Report
 
-Veredicto en una línea, tabla de mercado, ranking con enlaces directos y
-fecha de consulta, auditoría de la unidad de referencia, descartes con causa,
-riesgos y plan de acción. Sin enlaces accionables no hay recomendación.
+Include a one-line verdict, a market table, the ranking with direct links and the date checked, an audit of the reference item, exclusions with reasons, risks, and an action plan. Without actionable links, do not make a recommendation.
 
-## Reglas
+## Rules
 
-- No inventar precio, km, versión ni historial.
-- No convertir una declaración del vendedor en hecho verificado.
-- El presupuesto y el alcance los fija el operador/harness; la skill no impone topes.
+- Do not invent prices, km, trim, or history.
+- Do not treat a seller's statement as a verified fact.
+- The operator/harness sets the budget and scope; the skill imposes no caps.

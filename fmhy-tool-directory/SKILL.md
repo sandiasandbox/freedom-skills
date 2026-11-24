@@ -14,24 +14,24 @@ metadata:
 
 ## Overview
 
-FMHY es el repositorio más grande de herramientas gratuitas de internet, mantenido por la comunidad.
-Repo clonado localmente en **`~/fmhy/`** con todas las listas markdown y un buscador propio.
+FMHY is the largest repository of free tools on the internet, maintained by the community.
+The repo is cloned locally at **`~/fmhy/`**, with all the Markdown lists and its own search tool.
 
-Contenido total: ~2MB de markdown organizado en ~30 categorías.
+Total content: ~2MB of Markdown organized into ~30 categories.
 
 ## Search Script
 
 ```bash
 python3 ~/fmhy/fmhy-search.py "términos búsqueda"
-python3 ~/fmhy/fmhy-search.py "términos búsqueda" --all   # sin límite de resultados
-python3 ~/fmhy/fmhy-search.py                              # lista categorías
+python3 ~/fmhy/fmhy-search.py "términos búsqueda" --all   # no result limit
+python3 ~/fmhy/fmhy-search.py                              # list categories
 ```
 
-El script busca en todas las categorías simultáneamente, muestra la sección donde encontró el match, y limita a 8 resultados por categoría (--all para ver todos).
+The script searches all categories at once, shows the section where it found each match, and limits results to 8 per category (use `--all` to see them all).
 
 ## Complete Index
 
-Full index tree: **`~/fmhy/FMHY_INDEX.md`** (839 líneas con todas las categorías y subcategorías).
+Full index tree: **`~/fmhy/FMHY_INDEX.md`** (839 lines with all categories and subcategories).
 
 ## Main Categories
 
@@ -65,27 +65,27 @@ Full index tree: **`~/fmhy/FMHY_INDEX.md`** (839 líneas con todas las categorí
 
 ## Usage Tips
 
-- **"necesito X"** → corre `python3 ~/fmhy/fmhy-search.py "X"` y usa el resultado para descubrir candidatos
-- **"hay algo para Y"** → busca en FMHY primero antes de asumir que no existe
-- Para servicios con precio, límites, envío de correo, autenticación o políticas de uso, trata FMHY solo como índice: valida después cada candidato en su documentación oficial vigente antes de recomendarlo. Una herramienta listada como gratis puede ofrecer solo recepción, forwarding, prueba o uso personal.
-- Repo original: https://github.com/fmhy/edit
-- Web: https://fmhy.net/
-- El repo se actualiza frecuentemente (es el wiki más grande de su tipo)
-- Los archivos crudos están como markdown en `~/fmhy/docs/` para leer directamente
+- **“I need X”** → run `python3 ~/fmhy/fmhy-search.py "X"` and use the results to find candidates.
+- **“Is there anything for Y?”** → search FMHY first before assuming nothing exists.
+- For services with pricing, limits, email sending, authentication, or usage policies, treat FMHY only as an index. Verify each candidate against its current official documentation before recommending it. A tool listed as free may only offer receiving, forwarding, a trial, or personal use.
+- Original repo: https://github.com/fmhy/edit
+- Website: https://fmhy.net/
+- The repo is updated frequently (it's the largest wiki of its kind).
+- The raw Markdown files are in `~/fmhy/docs/` if you want to read them directly.
 
 ## Update
 
-Se actualiza solo cada lunes 06:20 por crontab del sistema (`~/fmhy/update.sh`, log en `~/.cache/fmhy-update.log`): trae el último snapshot y regenera `FMHY_INDEX.md`. Para forzarlo a mano:
+The system crontab updates it automatically every Monday at 06:20 (`~/fmhy/update.sh`, log at `~/.cache/fmhy-update.log`). It fetches the latest snapshot and regenerates `FMHY_INDEX.md`. To force an update manually:
 
 ```bash
 bash ~/fmhy/update.sh
 ```
 
-No usar `git pull --depth 1`: el clon es shallow y falla con "Not possible to fast-forward".
+Do not use `git pull --depth 1`: the clone is shallow, and the command fails with “Not possible to fast-forward”.
 
 ## Pitfalls
 
-- Las listas son comisariadas por la comunidad, no todas las herramientas están verificadas al 100%
-- Muchas URLs son redirecciones de Base64 — si el script muestra URLs encoded, decodificar con `base64 -d`
-- Los archivos son grandes (algunos >150KB) — usar `fmhy-search.py` en vez de leer completos
-- `unsafe.md` contiene sitios con malware conocido o riesgosos — tener cuidado al recomendar
+- The lists are community-curated; not all tools are 100% verified.
+- Many URLs are Base64 redirects. If the script shows encoded URLs, decode them with `base64 -d`.
+- The files are large (some >150KB); use `fmhy-search.py` instead of reading them in full.
+- `unsafe.md` contains sites known to host malware or otherwise pose risks; be careful about recommending them.

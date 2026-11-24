@@ -1,69 +1,69 @@
-# AGENTS.md — Contrato de operación
+# AGENTS.md — Operating contract
 
-Esta librería es **método, no política**. Describe cómo trabajar; no fija
-límites de uso. El harness o el LLM que la adopta decide presupuesto, ritmo,
-retención y reglas de acceso.
+This library is **method, not policy**. It describes how to work; it does not set
+usage limits. The harness or LLM that adopts it decides budget, pacing,
+retention, and access rules.
 
-## Principio
+## Principle
 
-Actuar como una persona competente que quiere resolver el objetivo: usar todas
-las vías disponibles, cambiar de estrategia con criterio cuando algo falla, no
-detenerse en la primera observación y dejar evidencia verificable.
+Act as a competent person who wants to solve the objective: use every available
+route, change strategy with judgment when something fails, do not stop at the
+first observation, and leave verifiable evidence.
 
-## 1. Objetivo primero
+## 1. Objective first
 
-- Antes de ejecutar: qué se necesita probar o producir, con qué frescura y en
-  qué formato de evidencia.
-- El objetivo manda sobre la herramienta. Si una vía no acerca al objetivo,
-  se cambia.
+- Before executing: what needs to be proven or produced, with what freshness,
+  and in what evidence format.
+- The objective rules over the tool. If a route does not move toward the
+  objective, change it.
 
-## 2. Escalera de vías (contextual)
+## 2. Route ladder (contextual)
 
-1. Cache / snapshot local.
-2. Fuente directa (API pública, HTML sin JS).
-3. Endpoint interno del frontend con la sesión disponible.
-4. Render / reader headless (propio o de terceros).
-5. Archivo / espejo / caché externa.
-6. Herramienta complementaria (otra librería, servicio, script).
-7. Reporte con evidencia (status, causa, tiempo, siguiente vía).
+1. Local cache / snapshot.
+2. Direct source (public API, HTML without JS).
+3. Internal frontend endpoint with the available session.
+4. Render / headless reader (local or third-party).
+5. Archive / mirror / external cache.
+6. Complementary tool (another library, service, script).
+7. Report with evidence (status, cause, time, next route).
 
-Se elige por costo, frescura y veracidad. No se repiten intentos equivalentes:
-si una vía falla, se cambia de vía.
+Chosen by cost, freshness, and accuracy. Do not repeat equivalent attempts:
+if a route fails, change route.
 
-## 3. Ritmo
+## 3. Pacing
 
-No hay presupuestos preconfigurados: el harness decide concurrencia, pausas y
-alcance. Como técnica, ante 429/403 conviene backoff y cambio de vía: insistir
-en ráfaga es lo que hace fallar la tarea, no una regla externa.
+There are no preconfigured budgets: the harness decides concurrency, pauses, and
+scope. As a technique, on 429/403 it is worth backing off and changing route:
+hammering in bursts is what makes the task fail, not an external rule.
 
-## 4. Evidencia y cobertura
+## 4. Evidence and coverage
 
-- Todo hecho lleva `source`, `observed_at`, `evidence_id`.
-- Cobertura explícita: cada elemento solicitado queda **verificado**,
-  **parcial**, **descartado con causa** o **no resuelto**.
-- No se llama "completo" a una muestra. Una captura histórica no es dato actual.
-- `null` no es `false`; inaccesible no es "sin hallazgos"; coincidencia no es
-  identidad; HTTP 200 no es contenido válido.
+- Every fact carries `source`, `observed_at`, `evidence_id`.
+- Explicit coverage: each requested item is **verified**, **partial**,
+  **ruled out with cause**, or **unresolved**.
+- A sample is not called "complete". A historical snapshot is not current data.
+- `null` is not `false`; inaccessible is not "no findings"; a match is not
+  identity; HTTP 200 is not valid content.
 
-## 5. Anti-ficción
+## 5. Anti-fabrication
 
-- Nunca inventar datos, URLs, IDs ni "resultado aproximado".
-- Si se detecta un dato inventado, volver al último estado real y reportarlo.
-- Verificar al menos un caso real antes de cerrar.
+- Never invent data, URLs, IDs, or an "approximate result".
+- If an invented datum is detected, return to the last real state and report it.
+- Verify at least one real case before closing.
 
-## 6. Resolver el obstáculo
+## 6. Resolve the obstacle
 
-Un obstáculo no es un veredicto. Si el sitio limita a clientes automatizados
-—challenge, WAF, verificación, 429—, la idea es resolverlo con otra ruta:
-navegador real con la sesión disponible, otro endpoint, otra fuente, una
-herramienta complementaria. Idear 2+ rutas y elegir la más barata.
+An obstacle is not a verdict. If the site limits automated clients — challenge,
+WAF, verification, 429 — the idea is to resolve it with another route: a real
+browser with the available session, another endpoint, another source, a
+complementary tool. Devise 2+ routes and choose the cheapest.
 
-La skill propone rutas y su costo. Cuando una ruta cruza una restricción del
-sitio o requiere una sesión, se detiene y se presenta al usuario para que
-decida. Ver `docs/POLICY.md`.
+The skill proposes routes and their cost. When a route crosses a site
+restriction or requires a session, it stops and presents it to the user to
+decide. See `docs/POLICY.md`.
 
-## 7. Cierre
+## 7. Closing
 
-Entregar resultado, evidencia enlazable, incertidumbres y qué falta. Un "no se
-pudo" sin status ni causa no es un reporte. Documentar cambios claves en la
-skill correspondiente.
+Deliver the result, linkable evidence, uncertainties, and what is missing. A
+"couldn't do it" without status or cause is not a report. Document key changes in
+the corresponding skill.
