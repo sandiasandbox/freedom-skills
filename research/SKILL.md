@@ -1,14 +1,15 @@
 ---
 name: research
 description: "Research a topic with cited, verified evidence."
-version: 0.2.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [research, literature-review, synthesis, evidence, verification]
 ---
+
 
 # Research — topic investigation with cited evidence
 

@@ -1,8 +1,8 @@
 ---
 name: browser-use
 description: "Drive a browser with an LLM for multi-step tasks."
-version: 1.1.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [browser, automation, llm, scraping]
     related_skills: [scrapling-web-scraping, blocked-page-recovery]
 ---
+
 
 # Browser Use — LLM-driven browser automation
 

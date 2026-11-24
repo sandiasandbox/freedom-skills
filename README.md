@@ -248,11 +248,17 @@ Content rules:
 - Each step must have a checkable closing criterion.
 - If a skill changes scope, update `AGENTS.md` or `docs/POLICY.md`.
 
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full conventions.
+
 ## Project status
 
 Early stage and evolving. The structure and format are validated; the cases in
 `docs/EVALUATION.md` are the next step to demonstrate end-to-end behavior.
 Improvements, corrections, and new skills are welcome.
+
+## Security
+
+See [`SECURITY.md`](SECURITY.md). Report vulnerabilities and accidental secrets privately, not in public issues.
 
 ## License
 

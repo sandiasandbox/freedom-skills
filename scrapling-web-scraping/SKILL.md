@@ -2,13 +2,15 @@
 name: scrapling-web-scraping
 description: "Adaptive web scraping with anti-bot handling."
 version: 1.0.0
-author: Freedom Skills
+author: "D4Vinci (Scrapling), Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: []
+    tags: [scraping, scrapling, anti-bot, extraction]
+    homepage: https://github.com/D4Vinci/Scrapling
 ---
+
 
 # Scrapling Web Scraping — v0.4.9
 

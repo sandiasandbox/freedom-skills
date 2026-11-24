@@ -2,7 +2,7 @@
 name: core
 description: "Meta-execution: goal to verified route, no fiction."
 version: 1.0.0
-author: Freedom Skills
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [meta, objective, routes, evidence, recovery]
     related_skills: [objectives, research, dev]
 ---
+
 
 # Core — meta-execution loop
 

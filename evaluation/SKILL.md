@@ -1,8 +1,8 @@
 ---
 name: evaluation
 description: "Judge a tool against the real job, with evidence."
-version: 1.1.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [evaluation, due-diligence, product-fit, open-source]
     related_skills: [research, dev, search-first-workflow]
 ---
+
 
 # Evaluation — judge a tool against the real job
 

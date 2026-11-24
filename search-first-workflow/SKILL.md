@@ -2,7 +2,7 @@
 name: search-first-workflow
 description: "Search existing tools before writing custom code."
 version: 1.0.0
-author: Freedom Skills
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [research, search, dependency, integration]
     related_skills: [evaluation, dev, core]
 ---
+
 
 # Search-First — don't write what already exists
 

@@ -2,7 +2,7 @@
 name: osint
 description: "Assemble verified facts about an entity from public sources."
 version: 1.0.0
-author: Freedom Skills
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [osint, intelligence, open-source, recon, public-data]
     related_skills: [public-records, research, web-archive-recovery]
 ---
+
 
 # OSINT — Open-Source Intelligence
 

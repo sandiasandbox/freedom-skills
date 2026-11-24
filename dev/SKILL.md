@@ -1,8 +1,8 @@
 ---
 name: dev
 description: "Free software development: diagnose, rebuild, verify."
-version: 0.2.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [development, debugging, rebuild, performance, testing]
     related_skills: [core, search-first-workflow, evaluation]
 ---
+
 
 # Dev — free and verifiable software development
 

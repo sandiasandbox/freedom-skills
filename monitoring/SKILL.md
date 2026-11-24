@@ -1,14 +1,15 @@
 ---
 name: monitoring
 description: "Track sources for changes and report with provenance."
-version: 0.2.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [monitoring, tracking, changes, alerts, RSS, feed, sweeps]
 ---
+
 
 # Monitoring — change detection with provenance
 

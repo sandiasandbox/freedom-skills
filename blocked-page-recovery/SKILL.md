@@ -2,7 +2,7 @@
 name: blocked-page-recovery
 description: "Recover public content behind blocks via alternate routes."
 version: 1.0.0
-author: Freedom Skills
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [recovery, archives, fallback, waf, paywall]
     related_skills: [web-archive-recovery, search-first-workflow, osint]
 ---
+
 
 # Blocked Page Recovery — recovering public content when a route fails
 

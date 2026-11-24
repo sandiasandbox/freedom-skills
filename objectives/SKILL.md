@@ -1,8 +1,8 @@
 ---
 name: objectives
 description: "Turn open goals into routes, plans, and evidence."
-version: 0.1.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [goals, planning, routes, decomposition]
     related_skills: [core, research, dev]
 ---
+
 
 # Objectives — from an open-ended goal to a verifiable plan
 

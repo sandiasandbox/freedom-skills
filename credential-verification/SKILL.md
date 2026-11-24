@@ -1,8 +1,8 @@
 ---
 name: credential-verification
 description: "Verify API credentials by probing, not by reports."
-version: 1.1.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [credentials, api-keys, preflight, verification]
     related_skills: [dev, evaluation]
 ---
+
 
 # Credential Verification — keys that work, not just keys reported to work
 

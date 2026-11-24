@@ -1,8 +1,8 @@
 ---
 name: maps
 description: "Geocode, POIs, routes and timezones via open services."
-version: 1.1.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [maps, geocoding, routing, geospatial, timezone]
     related_skills: [research, service-recon]
 ---
+
 
 # Maps — geocoding, routing, and time zones
 
@@ -35,6 +36,7 @@ key; each service has its own usage rules.
 - An HTTP client (`curl` or `requests`).
 - A descriptive `User-Agent` with contact info for Nominatim.
 - A local cache; public Nominatim allows about one request per second.
+- Attribute results: geocoding by OpenStreetMap contributors; routing by OSRM.
 
 ## Geocode
 

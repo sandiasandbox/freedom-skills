@@ -1,8 +1,8 @@
 ---
 name: competitive-intel
 description: "Track competitors and pricing with cited evidence."
-version: 1.1.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [competitive-intel, pricing, monitoring, evidence]
     related_skills: [monitoring, evaluation, research]
 ---
+
 
 # Competitive Intel — competitors and pricing with evidence
 

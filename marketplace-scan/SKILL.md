@@ -1,8 +1,8 @@
 ---
 name: marketplace-scan
 description: "Rank listings from classifieds and marketplaces."
-version: 1.1.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [marketplace, listings, comparison, dedup, report]
     related_skills: [evaluation, research, web-archive-recovery]
 ---
+
 
 # Marketplace Scan — comparing and ranking listings
 

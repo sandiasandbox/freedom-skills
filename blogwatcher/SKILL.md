@@ -1,14 +1,16 @@
 ---
 name: blogwatcher
 description: "Monitor blogs and RSS feeds via blogwatcher-cli."
-version: 2.0.0
-author: Freedom Skills
+version: 1.0.0
+author: "JulienTant (blogwatcher-cli), Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [RSS, Blogs, Feed-Reader, Monitoring]
+    homepage: https://github.com/JulienTant/blogwatcher-cli
 ---
+
 
 # Blogwatcher
 

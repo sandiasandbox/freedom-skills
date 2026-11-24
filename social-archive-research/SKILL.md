@@ -1,8 +1,8 @@
 ---
 name: social-archive-research
 description: "Recover historical social posts from web archives."
-version: 1.1.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [social, archives, wayback, history, research]
     related_skills: [web-archive-recovery, blocked-page-recovery, research]
 ---
+
 
 # Social Archive Research — historical posts without login
 

@@ -1,8 +1,8 @@
 ---
 name: official-image-sourcing
 description: "Source official images with provenance, not stock."
-version: 1.1.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [images, provenance, official, editorial, verification]
     related_skills: [research, osint]
 ---
+
 
 # Official Image Sourcing — official images with provenance
 

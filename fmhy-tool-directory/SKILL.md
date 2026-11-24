@@ -2,13 +2,15 @@
 name: fmhy-tool-directory
 description: "Find free tools and alternatives via FMHY directory."
 version: 1.0.0
-author: Freedom Skills
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: []
+    tags: [tools, directory, free, alternatives, fmhy]
+    homepage: https://fmhy.net/
 ---
+
 
 # FMHY — Free Media Heck Yeah Tool Directory
 

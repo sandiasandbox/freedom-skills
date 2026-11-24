@@ -1,8 +1,8 @@
 ---
 name: service-recon
 description: "Evidence-backed inventory of an authorized public service."
-version: 1.1.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [recon, service, endpoint, inventory, evidence]
     related_skills: [blocked-page-recovery, scrapling-web-scraping]
 ---
+
 
 # Service Recon — service inventory
 

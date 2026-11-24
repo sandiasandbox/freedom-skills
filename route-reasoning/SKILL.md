@@ -2,7 +2,7 @@
 name: route-reasoning
 description: "Generate and test alternate routes around an obstacle."
 version: 1.0.0
-author: Freedom Skills
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [routing, obstacles, persistence, problem-solving]
     related_skills: [blocked-page-recovery, browser-use, scrapling-web-scraping]
 ---
+
 
 # Route Reasoning — thinking of ways around the obstacle
 

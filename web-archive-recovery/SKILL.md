@@ -1,8 +1,8 @@
 ---
 name: web-archive-recovery
 description: "Rebuild a site corpus from web archives."
-version: 1.1.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [archive, wayback, commoncrawl, recovery, corpus]
     related_skills: [social-archive-research, blocked-page-recovery, research]
 ---
+
 
 # Web Archive Recovery — rebuild a corpus from web archives
 

@@ -1,8 +1,8 @@
 ---
 name: public-records
 description: "Research people or companies from open public records."
-version: 1.1.0
-author: Freedom Skills
+version: 1.0.0
+author: "Freedom Skills"
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -10,6 +10,7 @@ metadata:
     tags: [public-records, people-search, company, verification]
     related_skills: [osint, research, credential-verification]
 ---
+
 
 # Public Records — researching people and companies
 
