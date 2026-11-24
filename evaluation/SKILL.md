@@ -1,7 +1,7 @@
 ---
 name: evaluation
 description: "Judge a tool against the real job, with evidence."
-version: 1.0.0
+version: 1.1.0
 author: Freedom Skills
 license: MIT
 platforms: [linux, macos, windows]
@@ -17,43 +17,77 @@ Give a verdict backed by evidence, not an open-ended discussion.
 
 ## When to Use
 
-- “What do you think of this repo/tool?”
-- You need to decide whether to adopt something external or keep the current stack.
-- A flashy project doesn't fit the real job.
+- "What do you think of this repo/tool?"
+- Decide whether to adopt something external or keep the current stack.
+- A flashy project may not fit the real job.
 
-## Central Rule
+## When Not to Use
 
-Evaluate against the **job to be done**, not against novelty.
+- A trivial utility with no integration cost.
+- A decision that is purely strategic, with no technical evidence to gather.
+- A tool you cannot run and cannot inspect; say so instead of scoring.
 
-## Evaluation Criteria
+## Inputs
 
-1. **Real job**: state the operational need in one line.
-2. **Fit vs. mismatch**: separate where it helps from where it doesn't.
-3. **Integration surface**: channels, data, delivery, automation, security, human review.
-4. **Cost and complexity**: too many agents, expensive models, heavy infrastructure.
-5. **Freshness of evidence**: recent commits, reliability issues.
-6. **License**: read the `LICENSE` file, not just the metadata.
+- The job to be done, in one sentence.
+- The current stack and the integration boundary.
+- The decisive claim to test (performance, reliability, fit).
+- The time box for the evaluation.
+
+## Scorecard
+
+```json
+{
+  "job": "...",
+  "claim": "...",
+  "fit": {"helps": ["..."], "mismatch": ["..."]},
+  "integration": {"channels": "...", "data": "...", "security": "..."},
+  "cost": {"models": "...", "infra": "...", "ops": "..."},
+  "evidence": {"commits": "...", "issues": "...", "license": "..."},
+  "tests": {"focused": "pass|fail", "suite": "pass|fail", "static": "pass|fail"},
+  "verdict": "adopt|subsystem|copy-pattern|pilot|reject",
+  "confidence": "high|medium|low"
+}
+```
 
 ## Verification
 
 1. State the job and the promise being evaluated.
-2. Inspect the code and tests; identify documented limits.
+2. Inspect the code and tests; list documented limits.
 3. Reproduce the environment without touching production.
 4. Run tests focused on the promise.
-5. Run the test suite and static checks.
-6. Classify each failure: defect, outdated test, missing data, environment.
-7. Check that the tests validate the promise made to the user.
+5. Run the suite and static checks.
+6. Classify each failure: defect, stale test, missing data, environment.
+7. Check that the tests validate the promise, not just the architecture.
 8. Give a direct verdict and the smallest next step.
 
 ## Verdicts
 
-- Adopt as a core component.
-- Use as a subsystem or as inspiration.
-- Don't adopt; copy the pattern.
-- Run a limited pilot first.
+- **Adopt as core**: fits the job, integrates cheaply, tests validate the promise.
+- **Subsystem / inspiration**: useful part, not the backbone.
+- **Copy the pattern**: the idea is good, the code is not.
+- **Limited pilot**: plausible, but decisive evidence is missing.
+- **Reject**: mismatch, cost, or risk outweighs the benefit.
 
-## Rules
+## Pitfalls
 
-- Stars don't indicate production maturity.
-- A passing subset of tests is not evidence that the promise holds.
-- Don't recommend real-world use when the decisive evidence is missing.
+- Stars are not production maturity.
+- A passing subset is not evidence the promise holds.
+- A demo is not a deployment.
+- GitHub license metadata can be wrong; read the `LICENSE` file.
+- Multi-agent architecture is not business leverage.
+- Do not recommend real-world use when the decisive evidence is missing.
+
+## Worked example
+
+Job: replace a cron job that fetches prices. Claim: the candidate handles rate
+limits. Run its focused tests; run the suite; inspect retry code. The tests cover
+parsing but not retries: verdict "subsystem", confidence "medium", next step "add
+a retry test or keep the current client".
+
+## Done criteria
+
+- The scorecard is complete, with evidence per axis.
+- Failures are classified, not collapsed into "failed".
+- The verdict and the next step are explicit.
+- Low confidence is stated, not hidden.
