@@ -63,3 +63,10 @@ Use at least 3 channels at once:
 
 - If a stronger identifier turns up (package name, endpoint, model), pivot to it instead of repeating similar searches.
 - Document what you searched for so you don't have to repeat it later.
+
+## Done criteria
+
+- The need is written in one line with language and constraints.
+- At least three channels were searched.
+- The decision is recorded as adopt, extend, compose, or build.
+- What was searched is documented so it is not repeated.

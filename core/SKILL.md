@@ -66,3 +66,9 @@ The harness sets concurrency and budget. When you encounter a 429/403, back off 
 ## Closeout
 
 Deliver the result, evidence you can link to, uncertainties, and what's missing. “Couldn't do it” without a status or cause isn't a report.
+
+## Done criteria
+
+- The objective, candidate routes, and evidence format are stated before acting.
+- Each fact carries a source, date, and coverage status.
+- The close states verified, partial, excluded, unresolved, and the next step.

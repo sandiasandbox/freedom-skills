@@ -73,3 +73,10 @@ EVIDENCIA = {
 - If the data is unavailable, return `error` with the cause.
 - Report discrepancies between sources rather than treating one as definitive.
 - Do not include real personal data in shareable artifacts.
+
+## Done criteria
+
+- The exact facts and freshness are defined before querying.
+- Each fact has a source, timestamp, and coverage status.
+- Discrepancies between sources are reported, not smoothed over.
+- The report separates verified facts, inferences, and missing evidence.

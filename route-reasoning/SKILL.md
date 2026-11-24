@@ -72,3 +72,11 @@ their decision. The skill proposes; the user decides.
 - A "no" without status or cause is not a report: document the block and the next
   route.
 - Do not invent the datum that could not be obtained.
+
+## Done criteria
+
+- The obstacle is classified and at least two routes are listed with cost.
+- The chosen route is justified by cost, freshness, and evidence.
+- Any route that crosses a restriction or needs a session has a user decision on
+  record before execution.
+- The result or the exact block is reported with the next viable route.

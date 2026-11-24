@@ -55,3 +55,10 @@ Valid JSON; no comments inside the object:
 - Don't turn an exploratory goal into a promise of results.
 - If the scope grows to thousands of records or continuous collection, renegotiate it as a separate project.
 - Adjust the plan to fit the evidence; don't force it against the data.
+
+## Done criteria
+
+- `META` exists with `why`, `scope`, `non_objects`, `required`, and `rejection`.
+- At least two routes are listed with an estimated cost.
+- The plan has milestones and the evidence each milestone must produce.
+- The close maps every required deliverable to its evidence, or marks it open.

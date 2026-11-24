@@ -208,3 +208,10 @@ the scope the operator authorizes; document the queries made.
 - **Coupons**: do not confuse `/codes/<code>` returning a campaign with the
   checkout accepting it; status, date, and `allowed_products` must match the
   selected product, and the final total must reflect the discount.
+
+## Done criteria
+
+- The fetch method matches the page type: HTTP, dynamic, or stealth.
+- The response body is validated before extraction.
+- Selectors or adaptive mode are recorded with the version used.
+- Output is saved and its record count is reported.

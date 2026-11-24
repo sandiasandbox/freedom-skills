@@ -132,3 +132,9 @@ Unread articles (2):
 - Import blogs in bulk from OPML files exported by Feedly, Inoreader, NewsBlur, etc.
 - Database stored at `~/.blogwatcher-cli/blogwatcher-cli.db` by default (override with `--db` or `BLOGWATCHER_DB`).
 - Use `blogwatcher-cli <command> --help` to discover all flags and options.
+
+## Done criteria
+
+- The blog is added with a feed URL or a scrape selector.
+- A scan returns items with title, date, and URL.
+- Per-blog failures are reported, not hidden behind a global "scan done".

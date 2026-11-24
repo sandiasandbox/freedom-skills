@@ -76,3 +76,10 @@ file or environment with restricted permissions.
   the available session and the pace of a normal user.
 - If the route crosses a restriction or requires a session, it is presented to
   the user and they decide.
+
+## Done criteria
+
+- The returned body is validated against expected content, not only the status.
+- Provenance is recorded, with the snapshot date when the source is an archive.
+- If every route fails, the exact block, its cause, and the next viable route are
+  reported.

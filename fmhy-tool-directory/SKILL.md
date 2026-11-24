@@ -89,3 +89,9 @@ Do not use `git pull --depth 1`: the clone is shallow, and the command fails wit
 - Many URLs are Base64 redirects. If the script shows encoded URLs, decode them with `base64 -d`.
 - The files are large (some >150KB); use `fmhy-search.py` instead of reading them in full.
 - `unsafe.md` contains sites known to host malware or otherwise pose risks; be careful about recommending them.
+
+## Done criteria
+
+- The query is run and the relevant categories are covered.
+- Each candidate is verified against its current official documentation.
+- No unverified tool is presented as working.
